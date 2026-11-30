@@ -3,6 +3,7 @@ import { FormsModule } from "@angular/forms";
 import { Goal, GoalType } from '../models/goal';
 import { Entry } from "../models/entry";
 import { BookGoalCardComponent } from "../components/book-goal-card/book-goal-card.component";
+import { StreakGoalCardComponent } from "../components/streak-goal-card/streak-goal-card.component";
 import {
   IonContent,
   IonHeader,
@@ -14,6 +15,14 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
+
+
+function daysAgo(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date.toISOString();
+}
+
 
 @Component({
   selector: 'app-tab1',
@@ -31,6 +40,7 @@ import {
     IonList,
     IonItem,
     BookGoalCardComponent,
+    StreakGoalCardComponent,
   ],
 })
 
@@ -39,7 +49,7 @@ export class Tab1Page {
 
   goals: Goal[] = [
     { id: 1, name: 'Duna', type: 'book', active: true, config: { pages_total: 412 } },
-    { id: 2, name: 'Pán prsteňov', type: 'book', active: false, config: { pages_total: 1200 } },
+    { id: 2, name: 'Pán prsteňov', type: 'book', active: true, config: { pages_total: 1200 } },
     { id: 3, name: 'Bez cukru', type: 'streak', active: true, config: { habit_name: 'Žiadny cukor' } },
     { id: 4, name: '100 km v decembri', type: 'running', active: true, config: { target_km_per_month: 100 } },
     { id: 5, name: 'Cecky', type: 'gym', active: true, config: {} },
@@ -49,6 +59,11 @@ export class Tab1Page {
     { id: 1, goalId: 1, date: '2026-11-20', type: 'book', data: { pages_read: 30 } },
     { id: 2, goalId: 1, date: '2026-11-22', type: 'book', data: { pages_read: 45 } },
     { id: 3, goalId: 2, date: '2026-10-01', type: 'book', data: { pages_read: 1200 } },
+    { id: 4, goalId: 3, date: daysAgo(0), type: 'streak', data: { status: 'ok' } },
+    { id: 5, goalId: 3, date: daysAgo(1), type: 'streak', data: { status: 'relapse' } },
+    { id: 6, goalId: 3, date: daysAgo(2), type: 'streak', data: { status: 'ok' } },
+    { id: 7, goalId: 3, date: daysAgo(3), type: 'streak', data: { status: 'relapse' } },
+    { id: 8, goalId: 3, date: daysAgo(4), type: 'streak', data: { status: 'ok' } },
   ];
 
   entriesFor(goal: Goal): Entry[] {

@@ -26,6 +26,9 @@
           @case ('book'){
             <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)"/>
           }
+          @case ('streak'){
+            <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)"/>
+          }
           @default {
             <ion-item>
               <ion-label>{{ goal.name }}</ion-label>
