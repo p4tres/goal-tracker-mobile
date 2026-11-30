@@ -22,9 +22,16 @@
 
   <ion-list>
     @for (goal of activeGoals(); track goal.id){
-      <ion-item>
-        <ion-label>{{ goal.name }}</ion-label>
-      </ion-item>
+        @switch (goal.type){
+          @case ('book'){
+            <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)"/>
+          }
+          @default {
+            <ion-item>
+              <ion-label>{{ goal.name }}</ion-label>
+            </ion-item>
+          }
+        }
     } @empty{
       <ion-item>
         <ion-label>Ziadne ciele tohoto typu</ion-label>
