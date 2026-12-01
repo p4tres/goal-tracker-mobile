@@ -15,6 +15,7 @@ import {
 import { BookGoalCardComponent } from "../components/book-goal-card/book-goal-card.component";
 import { RunningGoalCardComponent } from "../components/running-goal-card/running-goal-card.component";
 import { StreakGoalCardComponent } from "../components/streak-goal-card/streak-goal-card.component";
+import { GymGoalCardComponent } from "../components/gym-goal-card/gym-goal-card.component";
 import type { Entry } from "../models/entry";
 import type { Goal, GoalType } from '../models/goal';
 
@@ -44,6 +45,7 @@ function daysAgo(days: number): string {
     BookGoalCardComponent,
     StreakGoalCardComponent,
     RunningGoalCardComponent,
+    GymGoalCardComponent,
   ],
 })
 
@@ -70,6 +72,20 @@ export class Tab1Page {
     { id: 9, goalId: 4, date: daysAgo(0), type: 'running', data: { name: 'Ranný beh', distance_km: 5.2, pace: '5:30' } },
     { id: 10, goalId: 4, date: daysAgo(2), type: 'running', data: { name: 'Dlhý beh', distance_km: 12, pace: '6:05' } },
     { id: 11, goalId: 4, date: daysAgo(40), type: 'running', data: { name: 'Starý beh', distance_km: 8 } },
+    { id: 12, goalId: 5, date: daysAgo(1), type: 'gym', data: { name: 'Push', exercises: [
+      { name: 'Bench press', sets: [
+        { reps: 8, weight: 80 }, { reps: 7, weight: 90 }, { reps: 6, weight: 90 }, { reps: 6, weight: 80 },
+      ] },
+      { name: 'Tlaky na ramená', sets: [
+        { reps: 10, weight: 30 }, { reps: 10, weight: 35 }, { reps: 9, weight: 35 },
+      ] },
+    ] } },
+    { id: 13, goalId: 5, date: daysAgo(3), type: 'gym', data: { name: 'Nohy', exercises: [
+      { name: 'Drep', sets: [
+        { reps: 8, weight: 100 }, { reps: 5, weight: 120 }, { reps: 5, weight: 120 },
+        { reps: 5, weight: 130 }, { reps: 4, weight: 130 },
+      ] },
+    ] } },
   ];
 
   entriesFor(goal: Goal): Entry[] {

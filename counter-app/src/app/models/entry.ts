@@ -1,5 +1,14 @@
 import type { GoalType } from "./goal";
 
+export interface ExerciseSet{
+    reps: number;
+    weight: number
+}
+
+export interface Exercise{
+    name: string;
+    sets: ExerciseSet[];
+}
 export interface EntryData {
     pages_read?: number;
     status?: 'ok' | 'relapse';
@@ -9,6 +18,7 @@ export interface EntryData {
     pace?: string;
     avg_heart_rate?: number;
     elevation_gain?: number;
+    exercises?: Exercise[];
 }
 
 export interface Entry{

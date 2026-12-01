@@ -32,6 +32,9 @@
         @case ('running'){
             <app-running-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
         }
+        @case ('gym'){
+            <app-gym-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+        }
         @default {
           <ion-item>
             <ion-label>{{ goal.name }}</ion-label>
