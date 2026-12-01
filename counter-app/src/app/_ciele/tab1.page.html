@@ -20,25 +20,28 @@
     </ion-segment-button>
   </ion-segment>
 
-  <ion-list>
-    @for (goal of activeGoals(); track goal.id){
+    <ion-list>
+      @for (goal of activeGoals(); track goal.id){
         @switch (goal.type){
           @case ('book'){
-            <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)"/>
-          }
-          @case ('streak'){
-            <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)"/>
-          }
-          @default {
-            <ion-item>
-              <ion-label>{{ goal.name }}</ion-label>
-            </ion-item>
+            <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+        }
+        @case ('streak'){
+            <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+        }
+        @case ('running'){
+            <app-running-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+        }
+        @default {
+          <ion-item>
+            <ion-label>{{ goal.name }}</ion-label>
+          </ion-item>
           }
         }
-    } @empty{
+      } @empty{
       <ion-item>
         <ion-label>Ziadne ciele tohoto typu</ion-label>
       </ion-item>
-    }
-  </ion-list>
+      }
+    </ion-list>
 </ion-content>

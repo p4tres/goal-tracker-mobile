@@ -1,5 +1,7 @@
-import { Entry } from "../models/entry";
-import { Goal } from "../models/goal";
+
+
+import type { Entry } from "../models/entry";
+import type { Goal } from "../models/goal";
 
 export function countPagesRead(entries: Entry[]): number{
     return entries.reduce((sum, entry) => sum + (entry.data.pages_read ?? 0), 0);
@@ -45,4 +47,26 @@ export function currentStreak(entries: Entry[]): number{
     }
 
     return streak;
+}
+
+export function monthKm(entries: Entry[]): number{
+    const now = new Date();
+    const currentMonthKm = entries.reduce((sum, entry) => {
+        const entryDate = new Date(entry.date);
+        const isSameMonth = 
+            entryDate.getMonth() === now.getMonth() &&
+            entryDate.getFullYear() === now.getFullYear();
+
+        if (!isSameMonth) return sum;
+
+        return sum + (entry.data.distance_km ?? 0)
+    }, 0);
+    return currentMonthKm;
+}
+
+export function runningPercent(goal: Goal, entries: Entry[]): number{
+    const total = goal.config.target_km_per_month ?? 0;
+    if (!total) return 0;
+
+    return Math.round((monthKm(entries) / total) * 100);
 }

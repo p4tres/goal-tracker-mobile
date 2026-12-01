@@ -1,9 +1,5 @@
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Goal, GoalType } from '../models/goal';
-import { Entry } from "../models/entry";
-import { BookGoalCardComponent } from "../components/book-goal-card/book-goal-card.component";
-import { StreakGoalCardComponent } from "../components/streak-goal-card/streak-goal-card.component";
 import {
   IonContent,
   IonHeader,
@@ -15,6 +11,12 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
+
+import { BookGoalCardComponent } from "../components/book-goal-card/book-goal-card.component";
+import { RunningGoalCardComponent } from "../components/running-goal-card/running-goal-card.component";
+import { StreakGoalCardComponent } from "../components/streak-goal-card/streak-goal-card.component";
+import type { Entry } from "../models/entry";
+import type { Goal, GoalType } from '../models/goal';
 
 
 function daysAgo(days: number): string {
@@ -41,6 +43,7 @@ function daysAgo(days: number): string {
     IonItem,
     BookGoalCardComponent,
     StreakGoalCardComponent,
+    RunningGoalCardComponent,
   ],
 })
 
@@ -64,6 +67,9 @@ export class Tab1Page {
     { id: 6, goalId: 3, date: daysAgo(2), type: 'streak', data: { status: 'ok' } },
     { id: 7, goalId: 3, date: daysAgo(3), type: 'streak', data: { status: 'relapse' } },
     { id: 8, goalId: 3, date: daysAgo(4), type: 'streak', data: { status: 'ok' } },
+    { id: 9, goalId: 4, date: daysAgo(0), type: 'running', data: { name: 'Ranný beh', distance_km: 5.2, pace: '5:30' } },
+    { id: 10, goalId: 4, date: daysAgo(2), type: 'running', data: { name: 'Dlhý beh', distance_km: 12, pace: '6:05' } },
+    { id: 11, goalId: 4, date: daysAgo(40), type: 'running', data: { name: 'Starý beh', distance_km: 8 } },
   ];
 
   entriesFor(goal: Goal): Entry[] {

@@ -1,0 +1,15 @@
+<ion-card>
+    <ion-card-header>
+        <ion-card-title>🏃 {{ goal().name }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+        <p>{{ kmThisMonth() }} / {{ goal().config.target_km_per_month }} km tento mesiac ({{ percent() }} %)</p>
+
+        @for (entry of entries(); track entry.id){
+            <p>{{ entry.data.name }} - {{ entry.date | date: 'd.M.yyyy' }} ({{entry.data.distance_km}} km)</p>
+        }@empty {
+            <p>Zatial ziadne behy</p>
+        }
+    </ion-card-content>
+</ion-card>

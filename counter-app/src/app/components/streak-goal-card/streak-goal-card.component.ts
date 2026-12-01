@@ -1,7 +1,8 @@
 import { Component, input } from "@angular/core";
 import { IonCard, IonCardHeader, IonCardTitle, IonCardContent } from "@ionic/angular";
-import { Goal } from "../../models/goal";
-import { Entry } from "../../models/entry";
+
+import type { Entry } from "../../models/entry";
+import type { Goal } from "../../models/goal";
 import { currentStreak } from "../../utils/goal-stats";
 
 @Component({
