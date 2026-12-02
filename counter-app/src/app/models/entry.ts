@@ -28,3 +28,5 @@ export interface Entry{
     type: GoalType;
     data: EntryData;
 }
+
+export type NewEntry = Pick<Entry, 'type' | 'data'>;

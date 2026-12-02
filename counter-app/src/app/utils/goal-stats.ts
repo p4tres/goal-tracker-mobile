@@ -49,6 +49,11 @@ export function currentStreak(entries: Entry[]): number{
     return streak;
 }
 
+export function hasEntryToday(entries: Entry[]): boolean{
+    const today = startOfDay(new Date()).getTime();
+    return entries.some((entry) => startOfDay(entry.date).getTime() === today);
+}
+
 export function monthKm(entries: Entry[]): number{
     const now = new Date();
     const currentMonthKm = entries.reduce((sum, entry) => {

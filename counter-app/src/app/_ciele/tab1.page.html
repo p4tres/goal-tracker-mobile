@@ -25,6 +25,9 @@
   </ion-button>
     <ion-list>
       @for (goal of activeGoals(); track goal.id){
+        <ion-button size="small" fill="outline" (click)="entryModalGoal = goal">
+          ➕ Záznam
+        </ion-button>
         @switch (goal.type){
           @case ('book'){
             <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
@@ -64,6 +67,28 @@
 
         <ion-content class="ion-padding">
           <app-add-goal-form (saved)="onGoalAdded($event)"/>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+    <ion-modal [isOpen]="entryModalGoal !== null" (didDismiss)="entryModalGoal = null">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Záznam - {{ entryModalGoal?.name }}</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="entryModalGoal = null">Zavrieť</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+
+        <ion-content class="ion-padding">
+          @if (entryModalGoal){
+            <app-add-entry-form
+              [goal]="entryModalGoal"
+              [entries]="entriesFor(entryModalGoal)"
+              (saved)="onEntryAdded($event)"
+              ></app-add-entry-form>
+          }
         </ion-content>
       </ng-template>
     </ion-modal>

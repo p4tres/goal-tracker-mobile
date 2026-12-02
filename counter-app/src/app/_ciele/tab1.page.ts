@@ -20,7 +20,8 @@ import { RunningGoalCardComponent } from "../components/running-goal-card/runnin
 import { StreakGoalCardComponent } from "../components/streak-goal-card/streak-goal-card.component";
 import { GymGoalCardComponent } from "../components/gym-goal-card/gym-goal-card.component";
 import { AddGoalFormComponent } from "../components/add-goal-form/add-goal-form.component";
-import type { Entry } from "../models/entry";
+import { AddEntryFormComponent } from "../components/add-entry-form/add-entry-form.component";
+import type { Entry, NewEntry } from "../models/entry";
 import type { Goal, GoalType, NewGoal } from '../models/goal';
 
 
@@ -54,12 +55,14 @@ function daysAgo(days: number): string {
     IonButtons,
     IonModal,
     AddGoalFormComponent,
+    AddEntryFormComponent,
   ],
 })
 
 export class Tab1Page {
   selectedType: GoalType = 'book';
   isAddGoalOpen = false;
+  entryModalGoal: Goal | null = null;
 
   goals: Goal[] = [
     { id: 1, name: 'Duna', type: 'book', active: true, config: { pages_total: 412 } },
@@ -113,5 +116,19 @@ export class Tab1Page {
     this.goals.unshift({ ...newGoal, id: nextId, active:true});
     this.selectedType = newGoal.type;
     this.isAddGoalOpen = false;
+  }
+
+  onEntryAdded(newEntry: NewEntry):void{
+    if (!this.entryModalGoal) return;
+
+    const nextId = Math.max(0, ...this.entries.map((entry) => entry.id)) + 1;
+
+    this.entries.push({
+      ...newEntry,
+      id: nextId,
+      goalId: this.entryModalGoal.id,
+      date: new Date().toISOString(),
+    });
+    this.entryModalGoal = null;
   }
 }

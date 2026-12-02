@@ -1,0 +1,36 @@
+@switch (goal().type){
+    @case ('book'){
+        <ion-input
+            type="number"
+            label="Prečítané strany"
+            label-placement="stacked"
+            fill="outline"
+            min="1"
+            [(ngModel)]="pagesRead"
+        ></ion-input>
+    }
+    @case ('streak'){
+        @if (streakDoneToday()){
+            <p>Dnes už máš záznam zapísaný.</p>
+        }@else{
+            <ion-button expand="block" color="success" (click)="saveStreak('ok')">
+                ✅ Zvládol som to
+            </ion-button>
+            <ion-button expand="block" color="danger" (click)="saveStreak('relapse')">
+                ❌ Nevyšlo to
+            </ion-button>
+        }
+    }
+}
+
+@if (errorMessage){
+    <ion-text color="danger">
+        <p>{{ errorMessage }}</p>
+    </ion-text>
+}
+
+@if (goal().type !== 'streak'){
+    <ion-button expand="block" color="success" (click)="save()">
+        Uložiť záznam
+    </ion-button>
+}
