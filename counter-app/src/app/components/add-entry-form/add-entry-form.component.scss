@@ -5,3 +5,12 @@ ion-input{
 ion-button{
     margin-top: 8px;
 }
+
+.duration-inputs{
+    display: flex;
+    gap: 8px;
+}
+
+.duration-inputs ion-input{
+    flex: 1;
+}

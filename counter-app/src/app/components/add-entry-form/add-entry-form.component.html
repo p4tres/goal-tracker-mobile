@@ -21,6 +21,56 @@
             </ion-button>
         }
     }
+    @case ('running'){
+        <ion-input
+            label="Názov behu"
+            label-placement="stacked"
+            fill="outline"
+            placeholder="Napríklad ranný beh"
+            [(ngModel)]="runName"
+        ></ion-input>
+
+        <ion-input
+            type="number"
+            label="Vzdialenosť (km)"
+            label-placement="stacked"
+            fill="outline"
+            min="0.1"
+            step="0.1"
+            [(ngModel)]="distanceKm"
+        ></ion-input>
+
+        <div class="duration-inputs">
+            <ion-input type="number" label="Min" min="0" max="59" label-placement="stacked" fill="outline" [(ngModel)]="durationMin"></ion-input>
+            <ion-input type="number" label="Sec" min="0" max="59" label-placement="stacked" fill="outline" [(ngModel)]="durationSec"></ion-input>
+            <ion-input type="number" label="Stotiny" min="0" max="99" label-placement="stacked" fill="outline" [(ngModel)]="durationCs"></ion-input>
+        </div>
+        
+        <ion-input
+            label="Tempo (min/km)"
+            label-placement="stacked"
+            fill="outline"
+            placeholder="Napríklad 5:30"
+            [(ngModel)]="pace"
+        ></ion-input>
+
+        <ion-input
+            type="number"
+            label="Priemerný tep (bpm)"
+            label-placement="stacked"
+            fill="outline"
+            [(ngModel)]="avgHeartRate"
+        ></ion-input>
+
+        <ion-input
+            type="number"
+            label="Prevýšenie (m)"
+            label-placement="stacked"
+            fill="outline"
+            [(ngModel)]="elevationGain"
+        ></ion-input>
+    }
+
 }
 
 @if (errorMessage){
