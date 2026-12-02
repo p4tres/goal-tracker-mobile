@@ -1,0 +1,66 @@
+<ion-input
+    label="Nazov ciela"
+    label-placement="stacked"
+    fill="outline"
+    placeholder="Napriklad Duna"
+    [(ngModel)]="name"
+></ion-input>
+
+<ion-select
+    label="Typ ciela"
+    label-placement="stacked"
+    fill="outline"
+    [(ngModel)]="type"
+>
+    <ion-select-option value="book">Kniha</ion-select-option>
+    <ion-select-option value="streak">Streak</ion-select-option>
+    <ion-select-option value="running">Beh</ion-select-option>
+    <ion-select-option value="gym">Gym</ion-select-option>
+</ion-select>
+
+@switch (type){
+    @case ('book'){
+        <ion-input
+            type="number"
+            label="Pocet stran"
+            label-placement="stacked"
+            fill="outline"
+            min="1"
+            [(ngModel)]="pagesTotal"
+        ></ion-input>
+    }
+    @case ('streak'){
+        <ion-input
+            label="Nazov navyku"
+            label-placement="stacked"
+            fill="outline"
+            placeholder="Napriklad ziadny cukor"
+            [(ngModel)]="habitName"
+        ></ion-input>
+    }
+    @case ('running'){
+        <ion-input
+            type="number"
+            label="Ciel (km za mesiac)"
+            label-placement="stacked"
+            fill="outline"
+            min="1"
+            [(ngModel)]="targetKm"
+        ></ion-input>
+    }
+}
+
+@if (errorMessage){
+    <ion-text color="danger">
+        <p>{{ errorMessage }}</p>
+    </ion-text>
+}
+
+<ion-button
+    expand="block"
+    color="success"
+    [disabled]="!name.trim()"
+    (click)="save()"
+>
+    Pridat ciel
+</ion-button>

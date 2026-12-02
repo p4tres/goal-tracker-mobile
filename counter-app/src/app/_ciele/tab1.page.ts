@@ -10,14 +10,18 @@ import {
   IonSegmentButton,
   IonTitle,
   IonToolbar,
+  IonButton,
+  IonButtons,
+  IonModal,
 } from '@ionic/angular';
 
 import { BookGoalCardComponent } from "../components/book-goal-card/book-goal-card.component";
 import { RunningGoalCardComponent } from "../components/running-goal-card/running-goal-card.component";
 import { StreakGoalCardComponent } from "../components/streak-goal-card/streak-goal-card.component";
 import { GymGoalCardComponent } from "../components/gym-goal-card/gym-goal-card.component";
+import { AddGoalFormComponent } from "../components/add-goal-form/add-goal-form.component";
 import type { Entry } from "../models/entry";
-import type { Goal, GoalType } from '../models/goal';
+import type { Goal, GoalType, NewGoal } from '../models/goal';
 
 
 function daysAgo(days: number): string {
@@ -46,11 +50,16 @@ function daysAgo(days: number): string {
     StreakGoalCardComponent,
     RunningGoalCardComponent,
     GymGoalCardComponent,
+    IonButton,
+    IonButtons,
+    IonModal,
+    AddGoalFormComponent,
   ],
 })
 
 export class Tab1Page {
   selectedType: GoalType = 'book';
+  isAddGoalOpen = false;
 
   goals: Goal[] = [
     { id: 1, name: 'Duna', type: 'book', active: true, config: { pages_total: 412 } },
@@ -96,5 +105,13 @@ export class Tab1Page {
     return this.goals.filter(
       (goal) => goal.active && goal.type === this.selectedType,
     );
+  }
+
+  onGoalAdded(newGoal: NewGoal): void{
+    const nextId = Math.max(0, ...this.goals.map((goal) => goal.id)) + 1;
+
+    this.goals.unshift({ ...newGoal, id: nextId, active:true});
+    this.selectedType = newGoal.type;
+    this.isAddGoalOpen = false;
   }
 }

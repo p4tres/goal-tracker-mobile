@@ -19,7 +19,10 @@
       <ion-label>Gym</ion-label>
     </ion-segment-button>
   </ion-segment>
-
+  
+  <ion-button expand="block" (click)="isAddGoalOpen = true">
+    ➕ Pridať cieľ
+  </ion-button>
     <ion-list>
       @for (goal of activeGoals(); track goal.id){
         @switch (goal.type){
@@ -47,4 +50,21 @@
       </ion-item>
       }
     </ion-list>
+
+    <ion-modal [isOpen]="isAddGoalOpen" (didDismiss)="isAddGoalOpen = false">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Nový cieľ</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="isAddGoalOpen = false">Zavrieť</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+
+        <ion-content class="ion-padding">
+          <app-add-goal-form (saved)="onGoalAdded($event)"/>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
 </ion-content>

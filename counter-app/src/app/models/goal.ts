@@ -13,3 +13,5 @@ export interface Goal {
     active: boolean;
     config: GoalConfig;
 }
+
+export type NewGoal = Pick<Goal, 'name' | 'type' | 'config'>;
