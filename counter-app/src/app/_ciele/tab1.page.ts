@@ -2,7 +2,7 @@ import { Component, inject, OnInit} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { IonContent, IonHeader, IonItem, IonLabel, IonList, IonSegment, IonSegmentButton,
    IonTitle, IonToolbar, IonButton, IonButtons, IonModal, IonSpinner, 
-   IonAccordion, IonAccordionGroup } from '@ionic/angular';
+   IonAccordion, IonAccordionGroup, AlertController } from '@ionic/angular';
 
 import { BookGoalCardComponent } from "../components/book-goal-card/book-goal-card.component";
 import { RunningGoalCardComponent } from "../components/running-goal-card/running-goal-card.component";
@@ -50,6 +50,8 @@ import { NgTemplateOutlet } from '@angular/common';
 
 export class Tab1Page implements OnInit {
 
+  private readonly alertController = inject(AlertController);
+
   async ngOnInit(): Promise<void> {
     await this.goalsService.initialize();
   }
@@ -93,5 +95,23 @@ export class Tab1Page implements OnInit {
     const goalId = this.entryModalGoal.id;
     this.entryModalGoal = null;
     await this.goalsService.addEntry(goalId, newEntry);
+  }
+
+  async confirmDelete(goal: Goal):Promise<void>{
+    const alert = await this.alertController.create({
+      header: "Zmazať cieľ?",
+      message: `Cieľ „${goal.name}“ aj všetky jeho záznamy sa natvrvalo zmažú.`,
+      buttons: [
+        { text: "Zrušiť", role: 'cancel'},
+        { text: "Zmazať", role: 'destructive'},
+      ],
+    });
+
+    await alert.present();
+    const { role } = await alert.onDidDismiss();
+
+    if (role === 'destructive'){
+      await this.goalsService.deleteGoal(goal.id);
+    }
   }
 }
