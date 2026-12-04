@@ -67,6 +67,16 @@ export class GoalsService {
         await this.persist();
     }
 
+    async deleteGoal(goalId: string): Promise<void> {
+        await this.initialize();
+
+        this.goalsState.update((goals) => goals.filter((goal) => goal.id !== goalId));
+        this.entriesState.update((entries) => entries.filter((entry) => entry.goalId !== goalId));
+
+
+        await this.persist();
+    }
+
     private markCompleted(goalId: string): void {
         this.goalsState.update((goals) => 
             goals.map((goal) => (goal.id === goalId ? { ...goal, active: false} : goal)),
