@@ -7,7 +7,7 @@ export interface GoalConfig {
     target_km_per_month?: number;
 }
 export interface Goal {
-    id: number;
+    id: string;
     type: GoalType;
     name : string;
     active: boolean;

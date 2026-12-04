@@ -22,8 +22,8 @@ export interface EntryData {
 }
 
 export interface Entry{
-    id: number;
-    goalId: number;
+    id: string;
+    goalId: string;
     date: string;
     type: GoalType;
     data: EntryData;
