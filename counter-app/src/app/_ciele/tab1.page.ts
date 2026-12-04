@@ -1,4 +1,4 @@
-import { Component, inject} from "@angular/core";
+import { Component, inject, OnInit} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import {
   IonContent,
@@ -13,6 +13,7 @@ import {
   IonButton,
   IonButtons,
   IonModal,
+  IonSpinner,
 } from '@ionic/angular';
 
 import { BookGoalCardComponent } from "../components/book-goal-card/book-goal-card.component";
@@ -48,12 +49,21 @@ import type { Goal, GoalType, NewGoal } from '../models/goal';
     IonButton,
     IonButtons,
     IonModal,
+    IonSpinner,
     AddGoalFormComponent,
     AddEntryFormComponent,
   ],
 })
 
-export class Tab1Page {
+export class Tab1Page implements OnInit {
+
+  async ngOnInit(): Promise<void> {
+    await this.goalsService.initialize();
+  }
+
+  loaded(): boolean {
+    return this.goalsService.initialized();
+  }
   private readonly goalsService = inject(GoalsService);
 
   selectedType: GoalType = 'book';

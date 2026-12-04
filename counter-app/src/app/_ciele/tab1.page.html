@@ -23,36 +23,43 @@
   <ion-button expand="block" (click)="isAddGoalOpen = true">
     ➕ Pridať cieľ
   </ion-button>
+  @if (!loaded()){
+    <div class="state-message">
+      <ion-spinner></ion-spinner>
+      <p>Načítavam ciele...</p>
+    </div>
+  } @else {
     <ion-list>
-      @for (goal of activeGoals(); track goal.id){
-        <ion-button size="small" fill="outline" (click)="entryModalGoal = goal">
-          ➕ Záznam
-        </ion-button>
-        @switch (goal.type){
-          @case ('book'){
-            <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-        }
-        @case ('streak'){
-            <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-        }
-        @case ('running'){
-            <app-running-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-        }
-        @case ('gym'){
-            <app-gym-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-        }
-        @default {
-          <ion-item>
-            <ion-label>{{ goal.name }}</ion-label>
-          </ion-item>
+        @for (goal of activeGoals(); track goal.id){
+          <ion-button size="small" fill="outline" (click)="entryModalGoal = goal">
+            ➕ Záznam
+          </ion-button>
+          @switch (goal.type){
+            @case ('book'){
+              <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
           }
+          @case ('streak'){
+              <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+          }
+          @case ('running'){
+              <app-running-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+          }
+          @case ('gym'){
+              <app-gym-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+          }
+          @default {
+            <ion-item>
+              <ion-label>{{ goal.name }}</ion-label>
+            </ion-item>
+            }
+          }
+        } @empty{
+        <ion-item>
+          <ion-label>Ziadne ciele tohoto typu</ion-label>
+        </ion-item>
         }
-      } @empty{
-      <ion-item>
-        <ion-label>Ziadne ciele tohoto typu</ion-label>
-      </ion-item>
-      }
     </ion-list>
+  }
 
     <ion-modal [isOpen]="isAddGoalOpen" (didDismiss)="isAddGoalOpen = false">
       <ng-template>
