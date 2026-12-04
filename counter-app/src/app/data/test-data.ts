@@ -9,7 +9,7 @@ function daysAgo(days: number): string{
 
 export const TEST_GOALS: Goal[] = [
     { id: '1', name: 'Duna', type: 'book', active: true, config: { pages_total: 412 } },
-    { id: '2', name: 'Pán prsteňov', type: 'book', active: true, config: { pages_total: 1200 } },
+    { id: '2', name: 'Pán prsteňov', type: 'book', active: false, config: { pages_total: 1200 } },
     { id: '3', name: 'Bez cukru', type: 'streak', active: true, config: { habit_name: 'Žiadny cukor' } },
     { id: '4', name: '100 km v decembri', type: 'running', active: true, config: { target_km_per_month: 100 } },
     { id: '5', name: 'Cecky', type: 'gym', active: true, config: {} },

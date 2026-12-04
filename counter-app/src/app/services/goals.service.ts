@@ -1,6 +1,7 @@
 import { Injectable, signal } from "@angular/core";
 import { Preferences } from "@capacitor/preferences";
 
+import { bookPercent } from "../utils/goal-stats";
 import { TEST_GOALS, TEST_ENTRIES } from "../data/test-data";
 import type { Entry, NewEntry } from "../models/entry";
 import type { Goal, NewGoal } from "../models/goal";
@@ -50,7 +51,26 @@ export class GoalsService {
         };
 
         this.entriesState.update((entries) => [...entries, entry]);
+        const goal = this.goalsState().find((item) => item.id === goalId);
+        if (goal?.type === 'book' && goal.active){
+            const goalEntries = this.entriesState().filter((item) => item.goalId === goalId);
+            if (bookPercent(goal, goalEntries) >= 100){
+                this.markCompleted(goalId);
+            }
+        }
         await this.persist();
+    }
+
+    async completeGoal(goalId: string): Promise<void>{
+        await this.initialize();
+        this.markCompleted(goalId);
+        await this.persist();
+    }
+
+    private markCompleted(goalId: string): void {
+        this.goalsState.update((goals) => 
+            goals.map((goal) => (goal.id === goalId ? { ...goal, active: false} : goal)),
+        );
     }
 
     private async load(): Promise<void> {

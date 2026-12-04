@@ -1,20 +1,8 @@
 import { Component, inject, OnInit} from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import {
-  IonContent,
-  IonHeader,
-  IonItem,
-  IonLabel,
-  IonList,
-  IonSegment,
-  IonSegmentButton,
-  IonTitle,
-  IonToolbar,
-  IonButton,
-  IonButtons,
-  IonModal,
-  IonSpinner,
-} from '@ionic/angular';
+import { IonContent, IonHeader, IonItem, IonLabel, IonList, IonSegment, IonSegmentButton,
+   IonTitle, IonToolbar, IonButton, IonButtons, IonModal, IonSpinner, 
+   IonAccordion, IonAccordionGroup } from '@ionic/angular';
 
 import { BookGoalCardComponent } from "../components/book-goal-card/book-goal-card.component";
 import { RunningGoalCardComponent } from "../components/running-goal-card/running-goal-card.component";
@@ -25,6 +13,8 @@ import { AddEntryFormComponent } from "../components/add-entry-form/add-entry-fo
 import { GoalsService } from "../services/goals.service";
 import type { Entry, NewEntry } from "../models/entry";
 import type { Goal, GoalType, NewGoal } from '../models/goal';
+import { NgTemplateOutlet } from '@angular/common';
+
 
 
 @Component({
@@ -52,7 +42,10 @@ import type { Goal, GoalType, NewGoal } from '../models/goal';
     IonSpinner,
     AddGoalFormComponent,
     AddEntryFormComponent,
-  ],
+    IonAccordion,
+    IonAccordionGroup,
+    NgTemplateOutlet,
+],
 })
 
 export class Tab1Page implements OnInit {
@@ -79,6 +72,12 @@ export class Tab1Page implements OnInit {
   activeGoals(): Goal[] {
     return this.goalsService.goals().filter(
       (goal) => goal.active && goal.type === this.selectedType,
+    );
+  }
+
+  completedGoals(): Goal[] {
+    return this.goalsService.goals().filter(
+      (goal) => !goal.active && goal.type === this.selectedType,
     );
   }
 

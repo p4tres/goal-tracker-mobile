@@ -34,31 +34,28 @@
           <ion-button size="small" fill="outline" (click)="entryModalGoal = goal">
             ➕ Záznam
           </ion-button>
-          @switch (goal.type){
-            @case ('book'){
-              <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-          }
-          @case ('streak'){
-              <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-          }
-          @case ('running'){
-              <app-running-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-          }
-          @case ('gym'){
-              <app-gym-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-          }
-          @default {
-            <ion-item>
-              <ion-label>{{ goal.name }}</ion-label>
-            </ion-item>
-            }
-          }
+          <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: goal }" />
         } @empty{
         <ion-item>
           <ion-label>Ziadne ciele tohoto typu</ion-label>
         </ion-item>
         }
     </ion-list>
+
+    @if (completedGoals().length > 0){
+      <ion-accordion-group>
+        <ion-accordion value="completed">
+          <ion-item slot="header">
+            <ion-label>✅ Dokončené ({{ completedGoals().length }})</ion-label>
+          </ion-item>
+          <div slot="content">
+            @for (goal of completedGoals(); track goal.id){
+              <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: goal }"/>
+            }
+          </div>
+        </ion-accordion>
+      </ion-accordion-group>
+    }
   }
 
     <ion-modal [isOpen]="isAddGoalOpen" (didDismiss)="isAddGoalOpen = false">
@@ -100,3 +97,20 @@
       </ng-template>
     </ion-modal>
 </ion-content>
+
+<ng-template #goalCard let-goal>
+  @switch (goal.type){
+    @case ('book'){
+      <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+    }
+    @case ('streak'){
+      <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+    }
+    @case ('running'){
+      <app-running-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+    }
+    @case ('gym'){
+      <app-gym-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+    }
+  }
+</ng-template>
