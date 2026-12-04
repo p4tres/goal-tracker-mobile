@@ -6,6 +6,25 @@ import type { Entry, EntryData, NewEntry} from "../../models/entry";
 import type { Goal } from "../../models/goal";
 import { hasEntryToday } from "../../utils/goal-stats";
 
+
+interface SetForm{
+  reps: number | null;
+  weight: number | null;
+}
+
+interface ExerciseForm{
+  name: string;
+  sets: SetForm[];
+}
+
+function emptySet(): SetForm{
+  return { reps: null, weight: null };
+}
+
+function emptyExercise(): ExerciseForm{
+  return { name: '', sets: [emptySet()] };
+}
+
 @Component({
   selector: 'app-add-entry-form',
   templateUrl: './add-entry-form.component.html',
@@ -28,6 +47,9 @@ export class AddEntryFormComponent{
   avgHeartRate: number | null = null;
   elevationGain: number | null = null;
 
+  trainingName = '';
+  exercises: ExerciseForm[] = [emptyExercise()];
+
   errorMessage = '';
 
   streakDoneToday(): boolean{
@@ -46,6 +68,20 @@ export class AddEntryFormComponent{
       this.errorMessage = 'Zadaj platnú vzdialenosť.';
       return;
     }
+    if (type === 'gym'){
+      const invalid = this.exercises.some(
+        (exercise) =>
+          !exercise.name.trim() ||
+        exercise.sets.some(
+          (set) => !set.reps || set.reps <= 0 || set.weight === null || set.weight < 0,
+        ),
+      );
+
+      if (invalid){
+        this.errorMessage = 'Vyplň názov cviku a pri každej sérii opakovania a váhu.';
+        return;
+      }
+    }
 
     let data: EntryData = {};
     if (type === 'book') data = {pages_read: this.pagesRead! };
@@ -63,6 +99,19 @@ export class AddEntryFormComponent{
       if (this.elevationGain !== null) data.elevation_gain = this.elevationGain;
     }
 
+    if (type === 'gym') {
+      data = {
+        name: this.trainingName.trim() || 'Tréning',
+        exercises: this.exercises.map((exercise) => ({
+          name: exercise.name.trim(),
+          sets: exercise.sets.map((set) => ({
+            reps: set.reps!,
+            weight: set.weight!
+          })),
+        })),
+      };
+    }
+
     this.saved.emit({ type, data });
 
     this.pagesRead = null;
@@ -76,10 +125,30 @@ export class AddEntryFormComponent{
     this.pace = '';
     this.avgHeartRate = null;
     this.elevationGain = null;
+
+    this.trainingName = '';
+    this.exercises = [emptyExercise()];
   }
 
   saveStreak(status: 'ok' | 'relapse'): void{
     this.saved.emit({ type: 'streak', data: { status }});
+  }
+
+  addExercise(): void {
+    this.exercises.push(emptyExercise());
+  }
+
+  removeExercise(index: number): void{
+    this.exercises.splice(index, 1);
+  }
+
+  addSet(exercise: ExerciseForm): void{
+    const last = exercise.sets[exercise.sets.length - 1];
+    exercise.sets.push({ ...last });
+  }
+
+  removeSet(exercise: ExerciseForm, index: number): void{
+    exercise.sets.splice(index, 1);
   }
 
   private formatDuration(): string{

@@ -14,3 +14,26 @@ ion-button{
 .duration-inputs ion-input{
     flex: 1;
 }
+.exercise {
+  border: 1px solid var(--ion-color-light-shade);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.exercise-header,
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exercise-header ion-input,
+.set-row ion-input {
+  flex: 1;
+}
+
+.set-number {
+  min-width: 24px;
+  font-weight: 600;
+}
