@@ -1,5 +1,5 @@
 import type { Entry } from '../models/entry';
-import type { Goal } from '../models/goal';
+import type { Goal, GoalType } from '../models/goal';
 
 export function countPagesRead(entries: Entry[]): number {
   return entries.reduce((sum, entry) => sum + (entry.data.pages_read ?? 0), 0);
@@ -68,4 +68,55 @@ export function runningPercent(goal: Goal, entries: Entry[]): number {
   if (!total) return 0;
 
   return Math.round((monthKm(entries) / total) * 100);
+}
+
+export interface GoalSummary {
+  percent: number | null;
+  count: number | null;
+  label: string;
+}
+
+const TYPE_LABELS: Record<GoalType, string> = {
+  book: 'Kniha',
+  running: 'Beh',
+  gym: 'Gym',
+  streak: 'Streak',
+};
+
+function plural(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  if (n >= 2 && n <= 4) return few;
+  return many;
+}
+
+export function monthWorkouts(entries: Entry[]): number {
+  const now = new Date();
+  return entries.filter((entry) => {
+    const entryDate = new Date(entry.date);
+    return entryDate.getMonth() === now.getMonth() && entryDate.getFullYear() === now.getFullYear();
+  }).length;
+}
+
+export function goalSummary(goal: Goal, entries: Entry[]): GoalSummary {
+  const type = TYPE_LABELS[goal.type];
+
+  switch (goal.type) {
+    case 'book': {
+      const percent = bookPercent(goal, entries);
+      return { percent, count: null, label: `${type} · ${percent} %` };
+    }
+    case 'running': {
+      const percent = runningPercent(goal, entries);
+      return { percent, count: null, label: `${type} · ${percent} %` };
+    }
+    case 'streak': {
+      const days = currentStreak(entries);
+      return { percent: null, count: days, label: `${type} · ${days} ${plural(days, 'deň', 'dni', 'dní')}` };
+    }
+    case 'gym': {
+      const workouts = monthWorkouts(entries);
+      const word = plural(workouts, 'tréning', 'tréningy', 'tréningov');
+      return { percent: null, count: workouts, label: `${type} · ${workouts} ${word} tento mesiac` };
+    }
+  }
 }
