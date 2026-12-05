@@ -36,7 +36,7 @@
     } @else {
       @switch (goal.type) {
         @case('book'){
-          <h2>Prečítane strany</h2>
+          <h2>Prečítané strany</h2>
           <app-chart type="line" [series]="bookSeries()" label="Strany" color="#7044ff"/> 
         }
         @case('running'){
