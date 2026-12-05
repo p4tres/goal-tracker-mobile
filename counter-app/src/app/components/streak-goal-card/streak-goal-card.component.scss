@@ -1,0 +1,61 @@
+.month-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.month-label{
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.month-summary{
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.weekday{
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ion-color-medium);
+}
+
+.day{
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+.day-none{
+    background: var(--ion-color-light);
+}
+
+.day-ok{
+    background: var(--ion-color-success);
+    color: var(--ion-color-success-contrast);
+}
+
+.day-relapse{
+    background: var(--ion-color-danger);
+    color: var(--ion-color-danger-contrast);
+}
+
+.day-future{
+    background: var(--ion-color-light);
+    opacity: 0.35;
+}
+
+.today{
+    outline: 2px solid var(--ion-color-primary);
+    outline-offset: 1px;
+}

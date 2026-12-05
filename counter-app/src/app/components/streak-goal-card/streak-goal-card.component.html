@@ -5,5 +5,25 @@
 
 <ion-card-content>
     <p>Aktualny streak: {{ current()}} dni</p>
+
+    <div class="month-header">
+        <ion-button fill="clear" size="small" (click)="previousMonth()">◀</ion-button>
+        <span class="month-label">{{ month().label }}</span>
+        <ion-button fill="clear" size="small" (click)="nextMonth()">▶</ion-button>
+    </div>
+
+    <p class="month-summary">✅ {{ month().okCount }} OK · ❌ {{ month().relapseCount }} relapse</p>
+
+    <div class="calendar">
+        @for (name of weekdays; track name) {
+            <span class="weekday">{{ name }}</span>
+        }
+        @for (blank of blanks(); track $index){
+            <span></span>
+        }
+        @for (day of month().days; track day.day){
+            <span class="day day-{{ day.status }}" [class.today]="day.isToday">{{ day.day }}</span>
+        }
+    </div>
 </ion-card-content>
 </ion-card>
