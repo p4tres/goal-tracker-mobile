@@ -1,32 +1,32 @@
-import type { GoalType } from "./goal";
+import type { GoalType } from './goal';
 
-export interface ExerciseSet{
-    reps: number;
-    weight: number
+export interface ExerciseSet {
+  reps: number;
+  weight: number;
 }
 
-export interface Exercise{
-    name: string;
-    sets: ExerciseSet[];
+export interface Exercise {
+  name: string;
+  sets: ExerciseSet[];
 }
 export interface EntryData {
-    pages_read?: number;
-    status?: 'ok' | 'relapse';
-    name?: string;
-    distance_km?: number;
-    duration?: string;
-    pace?: string;
-    avg_heart_rate?: number;
-    elevation_gain?: number;
-    exercises?: Exercise[];
+  pages_read?: number;
+  status?: 'ok' | 'relapse';
+  name?: string;
+  distance_km?: number;
+  duration?: string;
+  pace?: string;
+  avg_heart_rate?: number;
+  elevation_gain?: number;
+  exercises?: Exercise[];
 }
 
-export interface Entry{
-    id: string;
-    goalId: string;
-    date: string;
-    type: GoalType;
-    data: EntryData;
+export interface Entry {
+  id: string;
+  goalId: string;
+  date: string;
+  type: GoalType;
+  data: EntryData;
 }
 
 export type NewEntry = Pick<Entry, 'type' | 'data'>;

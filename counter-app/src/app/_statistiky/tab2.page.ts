@@ -1,14 +1,7 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  IonContent,
-  IonHeader,
-  IonSelect,
-  IonSelectOption,
-  IonSpinner,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/angular';
+import { IonContent, IonHeader, IonSelect, IonSelectOption, IonSpinner, IonTitle, IonToolbar } from '@ionic/angular';
 
 import { ChartComponent } from '../components/chart/chart.component';
 import type { Goal } from '../models/goal';
@@ -32,7 +25,6 @@ import { currentStreak } from '../utils/goal-stats';
     ChartComponent,
   ],
 })
-
 export class Tab2Page implements OnInit {
   private readonly goalsService = inject(GoalsService);
 

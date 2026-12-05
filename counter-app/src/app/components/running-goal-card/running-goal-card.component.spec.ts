@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { Entry } from '../../models/entry';
 import type { Goal } from '../../models/goal';
+
 import { RunningGoalCardComponent } from './running-goal-card.component';
 
 const today = new Date().toISOString();

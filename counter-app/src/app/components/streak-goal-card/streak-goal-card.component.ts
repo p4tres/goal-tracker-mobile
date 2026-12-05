@@ -6,7 +6,7 @@ import type { Goal } from '../../models/goal';
 import { currentStreak } from '../../utils/goal-stats';
 import { buildMonth } from '../../utils/streak-calendar';
 
-function currentMonth(): { year: number, month: number }{
+function currentMonth(): { year: number; month: number } {
   const now = new Date();
   return { year: now.getFullYear(), month: now.getMonth() };
 }
@@ -17,8 +17,7 @@ function currentMonth(): { year: number, month: number }{
   styleUrls: ['./streak-goal-card.component.scss'],
   imports: [IonButton, IonCard, IonCardHeader, IonCardTitle, IonCardContent],
 })
-
-export class StreakGoalCardComponent{
+export class StreakGoalCardComponent {
   readonly goal = input.required<Goal>();
   readonly entries = input.required<Entry[]>();
 
@@ -29,17 +28,15 @@ export class StreakGoalCardComponent{
   readonly month = computed(() => buildMonth(this.entries(), this.viewed().year, this.viewed().month));
   readonly blanks = computed(() => Array.from({ length: this.month().leadingBlanks }));
 
-  current(): number{
+  current(): number {
     return currentStreak(this.entries());
   }
 
-  previousMonth(): void{
-    this.viewed.update(({ year, month }) => 
-    month === 0 ? { year: year - 1, month: 11 } : { year, month: month - 1},);
+  previousMonth(): void {
+    this.viewed.update(({ year, month }) => (month === 0 ? { year: year - 1, month: 11 } : { year, month: month - 1 }));
   }
 
-  nextMonth(): void{
-    this.viewed.update(({ year, month }) => 
-    month === 11 ? { year: year + 1, month: 0 } : { year, month: month + 1 },);
+  nextMonth(): void {
+    this.viewed.update(({ year, month }) => (month === 11 ? { year: year + 1, month: 0 } : { year, month: month + 1 }));
   }
 }

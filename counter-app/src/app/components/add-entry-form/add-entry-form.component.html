@@ -1,141 +1,157 @@
-@switch (goal().type){
-    @case ('book'){
-        <ion-input
-            type="number"
-            label="Prečítané strany"
-            label-placement="stacked"
-            fill="outline"
-            min="1"
-            [(ngModel)]="pagesRead"
-        ></ion-input>
+@switch (goal().type) {
+  @case ('book') {
+    <ion-input
+      type="number"
+      label="Prečítané strany"
+      label-placement="stacked"
+      fill="outline"
+      min="1"
+      [(ngModel)]="pagesRead"
+    ></ion-input>
+  }
+  @case ('streak') {
+    @if (streakDoneToday()) {
+      <p>Dnes už máš záznam zapísaný.</p>
+    } @else {
+      <ion-button expand="block" color="success" (click)="saveStreak('ok')"> ✅ Zvládol som to </ion-button>
+      <ion-button expand="block" color="danger" (click)="saveStreak('relapse')"> ❌ Nevyšlo to </ion-button>
     }
-    @case ('streak'){
-        @if (streakDoneToday()){
-            <p>Dnes už máš záznam zapísaný.</p>
-        }@else{
-            <ion-button expand="block" color="success" (click)="saveStreak('ok')">
-                ✅ Zvládol som to
-            </ion-button>
-            <ion-button expand="block" color="danger" (click)="saveStreak('relapse')">
-                ❌ Nevyšlo to
-            </ion-button>
-        }
-    }
-    @case ('running'){
-        <ion-input
-            label="Názov behu"
+  }
+  @case ('running') {
+    <ion-input
+      label="Názov behu"
+      label-placement="stacked"
+      fill="outline"
+      placeholder="Napríklad ranný beh"
+      [(ngModel)]="runName"
+    ></ion-input>
+
+    <ion-input
+      type="number"
+      label="Vzdialenosť (km)"
+      label-placement="stacked"
+      fill="outline"
+      min="0.1"
+      step="0.1"
+      [(ngModel)]="distanceKm"
+    ></ion-input>
+
+    <div class="duration-inputs">
+      <ion-input
+        type="number"
+        label="Min"
+        min="0"
+        max="59"
+        label-placement="stacked"
+        fill="outline"
+        [(ngModel)]="durationMin"
+      ></ion-input>
+      <ion-input
+        type="number"
+        label="Sec"
+        min="0"
+        max="59"
+        label-placement="stacked"
+        fill="outline"
+        [(ngModel)]="durationSec"
+      ></ion-input>
+      <ion-input
+        type="number"
+        label="Stotiny"
+        min="0"
+        max="99"
+        label-placement="stacked"
+        fill="outline"
+        [(ngModel)]="durationCs"
+      ></ion-input>
+    </div>
+
+    <ion-input
+      label="Tempo (min/km)"
+      label-placement="stacked"
+      fill="outline"
+      placeholder="Napríklad 5:30"
+      [(ngModel)]="pace"
+    ></ion-input>
+
+    <ion-input
+      type="number"
+      label="Priemerný tep (bpm)"
+      label-placement="stacked"
+      fill="outline"
+      [(ngModel)]="avgHeartRate"
+    ></ion-input>
+
+    <ion-input
+      type="number"
+      label="Prevýšenie (m)"
+      label-placement="stacked"
+      fill="outline"
+      [(ngModel)]="elevationGain"
+    ></ion-input>
+  }
+  @case ('gym') {
+    <ion-input
+      label="Názov tréningu"
+      label-placement="stacked"
+      fill="outline"
+      placeholder="Napríklad push"
+      [(ngModel)]="trainingName"
+    ></ion-input>
+
+    @for (exercise of exercises; track exercise; let exerciseIndex = $index) {
+      <div class="exercise">
+        <div class="exercise-header">
+          <ion-input
+            label="Cvik {{ exerciseIndex + 1 }}"
             label-placement="stacked"
             fill="outline"
-            placeholder="Napríklad ranný beh"
-            [(ngModel)]="runName"
-        ></ion-input>
-
-        <ion-input
-            type="number"
-            label="Vzdialenosť (km)"
-            label-placement="stacked"
-            fill="outline"
-            min="0.1"
-            step="0.1"
-            [(ngModel)]="distanceKm"
-        ></ion-input>
-
-        <div class="duration-inputs">
-            <ion-input type="number" label="Min" min="0" max="59" label-placement="stacked" fill="outline" [(ngModel)]="durationMin"></ion-input>
-            <ion-input type="number" label="Sec" min="0" max="59" label-placement="stacked" fill="outline" [(ngModel)]="durationSec"></ion-input>
-            <ion-input type="number" label="Stotiny" min="0" max="99" label-placement="stacked" fill="outline" [(ngModel)]="durationCs"></ion-input>
+            placeholder="Napríklad bench press"
+            [(ngModel)]="exercise.name"
+          ></ion-input>
+          @if (exercises.length > 1) {
+            <ion-button fill="clear" color="danger" (click)="removeExercise(exerciseIndex)">✕</ion-button>
+          }
         </div>
-        
-        <ion-input
-            label="Tempo (min/km)"
-            label-placement="stacked"
-            fill="outline"
-            placeholder="Napríklad 5:30"
-            [(ngModel)]="pace"
-        ></ion-input>
 
-        <ion-input
-            type="number"
-            label="Priemerný tep (bpm)"
-            label-placement="stacked"
-            fill="outline"
-            [(ngModel)]="avgHeartRate"
-        ></ion-input>
-
-        <ion-input
-            type="number"
-            label="Prevýšenie (m)"
-            label-placement="stacked"
-            fill="outline"
-            [(ngModel)]="elevationGain"
-        ></ion-input>
-    }
-    @case ('gym'){
-        <ion-input
-            label="Názov tréningu"
-            label-placement="stacked"
-            fill="outline"
-            placeholder="Napríklad push"
-            [(ngModel)]="trainingName"
-        ></ion-input>
-
-        @for (exercise of exercises; track exercise; let exerciseIndex = $index){
-            <div class="exercise">
-                <div class="exercise-header">
-                    <ion-input
-                        label="Cvik {{ exerciseIndex + 1 }}"
-                        label-placement="stacked"
-                        fill="outline"
-                        placeholder="Napríklad bench press"
-                        [(ngModel)]="exercise.name"
-                    ></ion-input>
-                    @if (exercises.length > 1){
-                        <ion-button fill="clear" color="danger" (click)="removeExercise(exerciseIndex)">✕</ion-button>
-                    }
-                </div>
-
-                @for (set of exercise.sets; track set; let setIndex = $index){
-                    <div class="set-row">
-                        <span class="set-number">{{ setIndex + 1 }}.</span>
-                        <ion-input
-                            type="number"
-                            label="Opakovania"
-                            label-placement="stacked"
-                            fill="outline"
-                            min="1"
-                            [(ngModel)]="set.reps"
-                        ></ion-input>
-                        <ion-input
-                            type="number"
-                            label="Váha (kg)"
-                            label-placement="stacked"
-                            fill="outline"
-                            min="0"
-                            step="0.5"
-                            [(ngModel)]="set.weight"
-                        ></ion-input>
-                        @if (exercise.sets.length > 1){
-                            <ion-button fill="clear" color="danger" (click)="removeSet(exercise, setIndex)">✕</ion-button>
-                        }
-                    </div>
-                }
-                <ion-button size="small" fill="outline" (click)="addSet(exercise)">+ Séria</ion-button>
-            </div>
+        @for (set of exercise.sets; track set; let setIndex = $index) {
+          <div class="set-row">
+            <span class="set-number">{{ setIndex + 1 }}.</span>
+            <ion-input
+              type="number"
+              label="Opakovania"
+              label-placement="stacked"
+              fill="outline"
+              min="1"
+              [(ngModel)]="set.reps"
+            ></ion-input>
+            <ion-input
+              type="number"
+              label="Váha (kg)"
+              label-placement="stacked"
+              fill="outline"
+              min="0"
+              step="0.5"
+              [(ngModel)]="set.weight"
+            ></ion-input>
+            @if (exercise.sets.length > 1) {
+              <ion-button fill="clear" color="danger" (click)="removeSet(exercise, setIndex)">✕</ion-button>
+            }
+          </div>
         }
-        <ion-button expand="block" fill="outline" (click)="addExercise()">+ Pridať cvik</ion-button>
-            
+        <ion-button size="small" fill="outline" (click)="addSet(exercise)">+ Séria</ion-button>
+      </div>
     }
-
+    <ion-button expand="block" fill="outline" (click)="addExercise()">+ Pridať cvik</ion-button>
+  }
 }
 
-@if (errorMessage){
-    <ion-text color="danger">
-        <p>{{ errorMessage }}</p>
-    </ion-text>
+@if (errorMessage) {
+  <ion-text color="danger">
+    <p>{{ errorMessage }}</p>
+  </ion-text>
 }
 
-@if (goal().type !== 'streak'){
-    <ion-button expand="block" color="success" (click)="save()">
-        Uložiť záznam
-    </ion-button>
+@if (goal().type !== 'streak') {
+  <ion-button expand="block" color="success" (click)="save()"> Uložiť záznam </ion-button>
 }

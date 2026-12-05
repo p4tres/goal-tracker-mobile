@@ -19,106 +19,92 @@
       <ion-label>Gym</ion-label>
     </ion-segment-button>
   </ion-segment>
-  
-  <ion-button expand="block" (click)="isAddGoalOpen = true">
-    ➕ Pridať cieľ
-  </ion-button>
+
+  <ion-button expand="block" (click)="isAddGoalOpen = true"> ➕ Pridať cieľ </ion-button>
   @if (!loaded()){
-    <div class="state-message">
-      <ion-spinner></ion-spinner>
-      <p>Načítavam ciele...</p>
-    </div>
+  <div class="state-message">
+    <ion-spinner></ion-spinner>
+    <p>Načítavam ciele...</p>
+  </div>
   } @else {
-    <ion-list>
-        @for (goal of activeGoals(); track goal.id){
-          <div class="goal-actions">
-            <ion-button size="small" fill="outline" (click)="entryModalGoal = goal">
-              ➕ Záznam
-            </ion-button>
-            <ion-button size="small" fill="outline" color="danger" (click)="confirmDelete(goal)">
-              🗑️ Zmazať
-            </ion-button>
-          </div>
-          <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: goal }" />
-        } @empty{
-        <ion-item>
-          <ion-label>Ziadne ciele tohoto typu</ion-label>
-        </ion-item>
-        }
-    </ion-list>
-
-    @if (completedGoals().length > 0){
-      <ion-accordion-group>
-        <ion-accordion value="completed">
-          <ion-item slot="header">
-            <ion-label>✅ Dokončené ({{ completedGoals().length }})</ion-label>
-          </ion-item>
-          <div slot="content">
-            @for (goal of completedGoals(); track goal.id){
-              <ion-button size="small" fill="outline" color="danger" (click)="confirmDelete(goal)">
-                🗑️ Zmazať
-              </ion-button>
-              <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: goal }"/>
-            }
-          </div>
-        </ion-accordion>
-      </ion-accordion-group>
+  <ion-list>
+    @for (goal of activeGoals(); track goal.id){
+    <div class="goal-actions">
+      <ion-button size="small" fill="outline" (click)="entryModalGoal = goal"> ➕ Záznam </ion-button>
+      <ion-button size="small" fill="outline" color="danger" (click)="confirmDelete(goal)"> 🗑️ Zmazať </ion-button>
+    </div>
+    <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: goal }" />
+    } @empty{
+    <ion-item>
+      <ion-label>Ziadne ciele tohoto typu</ion-label>
+    </ion-item>
     }
-  }
+  </ion-list>
 
-    <ion-modal [isOpen]="isAddGoalOpen" (didDismiss)="isAddGoalOpen = false">
-      <ng-template>
-        <ion-header>
-          <ion-toolbar>
-            <ion-title>Nový cieľ</ion-title>
-            <ion-buttons slot="end">
-              <ion-button (click)="isAddGoalOpen = false">Zavrieť</ion-button>
-            </ion-buttons>
-          </ion-toolbar>
-        </ion-header>
+  @if (completedGoals().length > 0){
+  <ion-accordion-group>
+    <ion-accordion value="completed">
+      <ion-item slot="header">
+        <ion-label>✅ Dokončené ({{ completedGoals().length }})</ion-label>
+      </ion-item>
+      <div slot="content">
+        @for (goal of completedGoals(); track goal.id){
+        <ion-button size="small" fill="outline" color="danger" (click)="confirmDelete(goal)"> 🗑️ Zmazať </ion-button>
+        <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: goal }" />
+        }
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+  } }
 
-        <ion-content class="ion-padding">
-          <app-add-goal-form (saved)="onGoalAdded($event)"/>
-        </ion-content>
-      </ng-template>
-    </ion-modal>
-    <ion-modal [isOpen]="entryModalGoal !== null" (didDismiss)="entryModalGoal = null">
-      <ng-template>
-        <ion-header>
-          <ion-toolbar>
-            <ion-title>Záznam - {{ entryModalGoal?.name }}</ion-title>
-            <ion-buttons slot="end">
-              <ion-button (click)="entryModalGoal = null">Zavrieť</ion-button>
-            </ion-buttons>
-          </ion-toolbar>
-        </ion-header>
+  <ion-modal [isOpen]="isAddGoalOpen" (didDismiss)="isAddGoalOpen = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Nový cieľ</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isAddGoalOpen = false">Zavrieť</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
 
-        <ion-content class="ion-padding">
-          @if (entryModalGoal){
-            <app-add-entry-form
-              [goal]="entryModalGoal"
-              [entries]="entriesFor(entryModalGoal)"
-              (saved)="onEntryAdded($event)"
-              ></app-add-entry-form>
-          }
-        </ion-content>
-      </ng-template>
-    </ion-modal>
+      <ion-content class="ion-padding">
+        <app-add-goal-form (saved)="onGoalAdded($event)" />
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+  <ion-modal [isOpen]="entryModalGoal !== null" (didDismiss)="entryModalGoal = null">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Záznam - {{ entryModalGoal?.name }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="entryModalGoal = null">Zavrieť</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        @if (entryModalGoal){
+        <app-add-entry-form
+          [goal]="entryModalGoal"
+          [entries]="entriesFor(entryModalGoal)"
+          (saved)="onEntryAdded($event)"
+        ></app-add-entry-form>
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>
 
 <ng-template #goalCard let-goal>
-  @switch (goal.type){
-    @case ('book'){
-      <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-    }
-    @case ('streak'){
-      <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-    }
-    @case ('running'){
-      <app-running-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-    }
-    @case ('gym'){
-      <app-gym-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
-    }
-  }
+  @switch (goal.type){ @case ('book'){
+  <app-book-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+  } @case ('streak'){
+  <app-streak-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+  } @case ('running'){
+  <app-running-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+  } @case ('gym'){
+  <app-gym-goal-card [goal]="goal" [entries]="entriesFor(goal)" />
+  } }
 </ng-template>

@@ -1,27 +1,26 @@
-import { Component, input, output } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { IonButton, IonInput, IonText } from "@ionic/angular";
+import { Component, input, output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IonButton, IonInput, IonText } from '@ionic/angular';
 
-import type { Entry, EntryData, NewEntry} from "../../models/entry";
-import type { Goal } from "../../models/goal";
-import { hasEntryToday } from "../../utils/goal-stats";
+import type { Entry, EntryData, NewEntry } from '../../models/entry';
+import type { Goal } from '../../models/goal';
+import { hasEntryToday } from '../../utils/goal-stats';
 
-
-interface SetForm{
+interface SetForm {
   reps: number | null;
   weight: number | null;
 }
 
-interface ExerciseForm{
+interface ExerciseForm {
   name: string;
   sets: SetForm[];
 }
 
-function emptySet(): SetForm{
+function emptySet(): SetForm {
   return { reps: null, weight: null };
 }
 
-function emptyExercise(): ExerciseForm{
+function emptyExercise(): ExerciseForm {
   return { name: '', sets: [emptySet()] };
 }
 
@@ -31,14 +30,14 @@ function emptyExercise(): ExerciseForm{
   styleUrls: ['./add-entry-form.component.scss'],
   imports: [FormsModule, IonButton, IonInput, IonText],
 })
-export class AddEntryFormComponent{
+export class AddEntryFormComponent {
   readonly goal = input.required<Goal>();
   readonly entries = input.required<Entry[]>();
   readonly saved = output<NewEntry>();
 
   pagesRead: number | null = null;
 
-  runName ='';
+  runName = '';
   distanceKm: number | null = null;
   durationMin: number | null = null;
   durationSec: number | null = null;
@@ -52,41 +51,39 @@ export class AddEntryFormComponent{
 
   errorMessage = '';
 
-  streakDoneToday(): boolean{
+  streakDoneToday(): boolean {
     return this.goal().type === 'streak' && hasEntryToday(this.entries());
   }
 
-  save(): void{
+  save(): void {
     const type = this.goal().type;
 
-    if (type === 'book' && (!this.pagesRead || this.pagesRead <= 0)){
+    if (type === 'book' && (!this.pagesRead || this.pagesRead <= 0)) {
       this.errorMessage = 'Zadaj platný počet prečítaných strán.';
       return;
     }
 
-    if(type === 'running' && (!this.distanceKm || this.distanceKm <= 0)){
+    if (type === 'running' && (!this.distanceKm || this.distanceKm <= 0)) {
       this.errorMessage = 'Zadaj platnú vzdialenosť.';
       return;
     }
-    if (type === 'gym'){
+    if (type === 'gym') {
       const invalid = this.exercises.some(
         (exercise) =>
           !exercise.name.trim() ||
-        exercise.sets.some(
-          (set) => !set.reps || set.reps <= 0 || set.weight === null || set.weight < 0,
-        ),
+          exercise.sets.some((set) => !set.reps || set.reps <= 0 || set.weight === null || set.weight < 0),
       );
 
-      if (invalid){
+      if (invalid) {
         this.errorMessage = 'Vyplň názov cviku a pri každej sérii opakovania a váhu.';
         return;
       }
     }
 
     let data: EntryData = {};
-    if (type === 'book') data = {pages_read: this.pagesRead! };
+    if (type === 'book') data = { pages_read: this.pagesRead! };
 
-    if (type === 'running'){
+    if (type === 'running') {
       data = {
         name: this.runName.trim() || 'Beh',
         distance_km: this.distanceKm!,
@@ -106,7 +103,7 @@ export class AddEntryFormComponent{
           name: exercise.name.trim(),
           sets: exercise.sets.map((set) => ({
             reps: set.reps!,
-            weight: set.weight!
+            weight: set.weight!,
           })),
         })),
       };
@@ -130,28 +127,28 @@ export class AddEntryFormComponent{
     this.exercises = [emptyExercise()];
   }
 
-  saveStreak(status: 'ok' | 'relapse'): void{
-    this.saved.emit({ type: 'streak', data: { status }});
+  saveStreak(status: 'ok' | 'relapse'): void {
+    this.saved.emit({ type: 'streak', data: { status } });
   }
 
   addExercise(): void {
     this.exercises.push(emptyExercise());
   }
 
-  removeExercise(index: number): void{
+  removeExercise(index: number): void {
     this.exercises.splice(index, 1);
   }
 
-  addSet(exercise: ExerciseForm): void{
+  addSet(exercise: ExerciseForm): void {
     const last = exercise.sets[exercise.sets.length - 1];
     exercise.sets.push({ ...last });
   }
 
-  removeSet(exercise: ExerciseForm, index: number): void{
+  removeSet(exercise: ExerciseForm, index: number): void {
     exercise.sets.splice(index, 1);
   }
 
-  private formatDuration(): string{
+  private formatDuration(): string {
     if (!this.durationMin && !this.durationSec && !this.durationCs) return '';
 
     const twoDigits = (value: number | null) => String(value ?? 0).padStart(2, '0');

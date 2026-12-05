@@ -1,4 +1,5 @@
-import { afterRenderEffect, Component, ElementRef, input, OnDestroy, viewChild } from '@angular/core';
+import type { ElementRef, OnDestroy } from '@angular/core';
+import { afterRenderEffect, Component, input, viewChild } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
 
 import type { ChartSeries } from '../../utils/chart-data';
@@ -10,8 +11,7 @@ Chart.register(...registerables);
   templateUrl: './chart.component.html',
   styleUrls: ['./chart.component.scss'],
 })
-
-export class ChartComponent implements OnDestroy{
+export class ChartComponent implements OnDestroy {
   readonly type = input.required<'line' | 'bar'>();
   readonly series = input.required<ChartSeries>();
   readonly label = input('');
@@ -19,7 +19,7 @@ export class ChartComponent implements OnDestroy{
   readonly reverseY = input(false);
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
-  private chart: Chart | null =  null;
+  private chart: Chart | null = null;
 
   constructor() {
     afterRenderEffect(() => {
@@ -32,13 +32,15 @@ export class ChartComponent implements OnDestroy{
         type: this.type(),
         data: {
           labels: series.labels,
-          datasets: [{
-            label: this.label(),
-            data: series.values,
-            backgroundColor: color,
-            borderColor: color,
-            tension: 0.3,
-          },],
+          datasets: [
+            {
+              label: this.label(),
+              data: series.values,
+              backgroundColor: color,
+              borderColor: color,
+              tension: 0.3,
+            },
+          ],
         },
         options: {
           responsive: true,

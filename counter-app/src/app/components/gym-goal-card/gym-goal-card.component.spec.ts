@@ -4,15 +4,27 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { Entry } from '../../models/entry';
 import type { Goal } from '../../models/goal';
+
 import { GymGoalCardComponent } from './gym-goal-card.component';
 
 const goal: Goal = { id: 'g1', name: 'Cecky', type: 'gym', active: true, config: {} };
 const entries: Entry[] = [
   {
-    id: 'e1', goalId: 'g1', date: '2026-12-01', type: 'gym',
+    id: 'e1',
+    goalId: 'g1',
+    date: '2026-12-01',
+    type: 'gym',
     data: {
       name: 'Push',
-      exercises: [{ name: 'Bench press', sets: [{ reps: 8, weight: 80 }, { reps: 6, weight: 90 }] }],
+      exercises: [
+        {
+          name: 'Bench press',
+          sets: [
+            { reps: 8, weight: 80 },
+            { reps: 6, weight: 90 },
+          ],
+        },
+      ],
     },
   },
 ];
