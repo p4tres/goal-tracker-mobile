@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { NewEntry } from '../../models/entry';
 import type { Goal } from '../../models/goal';
+
 import { AddEntryFormComponent } from './add-entry-form.component';
 
 const book: Goal = { id: 'g1', name: 'Duna', type: 'book', active: true, config: { pages_total: 412 } };

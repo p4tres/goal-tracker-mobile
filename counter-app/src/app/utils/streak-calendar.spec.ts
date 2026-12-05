@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Entry } from '../models/entry';
+
 import { buildMonth } from './streak-calendar';
 
 function at(year: number, month: number, day: number, hour = 12): string {

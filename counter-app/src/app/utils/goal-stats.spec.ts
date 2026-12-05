@@ -2,14 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import type { Entry, EntryData } from '../models/entry';
 import type { Goal } from '../models/goal';
-import {
-  bookPercent,
-  countPagesRead,
-  currentStreak,
-  hasEntryToday,
-  monthKm,
-  runningPercent,
-} from './goal-stats';
+
+import { bookPercent, countPagesRead, currentStreak, hasEntryToday, monthKm, runningPercent } from './goal-stats';
 
 function daysAgo(days: number): string {
   const date = new Date();

@@ -1,29 +1,16 @@
-import { Component, output } from "@angular/core";
-import type { GoalConfig, GoalType, NewGoal } from "../../models/goal";
+import { Component, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  IonButton,
-  IonInput,
-  IonSelect,
-  IonSelectOption,
-  IonText,
-} from '@ionic/angular';
+import { IonButton, IonInput, IonSelect, IonSelectOption, IonText } from '@ionic/angular';
+
+import type { GoalConfig, GoalType, NewGoal } from '../../models/goal';
 
 @Component({
   selector: 'app-add-goal-form',
   templateUrl: './add-goal-form.component.html',
   styleUrls: ['./add-goal-form.component.scss'],
-    imports: [
-    FormsModule,
-    IonButton,
-    IonInput,
-    IonSelect,
-    IonSelectOption,
-    IonText,
-  ],
+  imports: [FormsModule, IonButton, IonInput, IonSelect, IonSelectOption, IonText],
 })
-
-export class AddGoalFormComponent{
+export class AddGoalFormComponent {
   readonly saved = output<NewGoal>();
 
   name = '';
@@ -37,28 +24,28 @@ export class AddGoalFormComponent{
   save(): void {
     const name = this.name.trim();
 
-    if (!name){
+    if (!name) {
       this.errorMessage = 'Zadaj nazov ciela.';
       return;
     }
 
-    if (this.type === 'book' && (!this.pagesTotal || this.pagesTotal <= 0)){
+    if (this.type === 'book' && (!this.pagesTotal || this.pagesTotal <= 0)) {
       this.errorMessage = 'Zadaj platný počet strán (väčší ako 0).';
       return;
     }
 
-    if (this.type === 'streak' && !this.habitName.trim()){
+    if (this.type === 'streak' && !this.habitName.trim()) {
       this.errorMessage = 'Zadaj názov návyku.';
       return;
     }
 
-    if (this.type === 'running' && (!this.targetKm || this.targetKm <= 0)){
+    if (this.type === 'running' && (!this.targetKm || this.targetKm <= 0)) {
       this.errorMessage = 'Zadaj platný mesačný cieľ (väčší ako 0).';
       return;
     }
 
     let config: GoalConfig = {};
-    if (this.type === 'book') config = {pages_total: this.pagesTotal! };
+    if (this.type === 'book') config = { pages_total: this.pagesTotal! };
     if (this.type === 'streak') config = { habit_name: this.habitName.trim() };
     if (this.type === 'running') config = { target_km_per_month: this.targetKm! };
 

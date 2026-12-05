@@ -1,25 +1,25 @@
 <ion-card>
-    <ion-card-header>
-        <ion-card-title>🏋️ {{ goal().name }}</ion-card-title>
-    </ion-card-header>
+  <ion-card-header>
+    <ion-card-title>🏋️ {{ goal().name }}</ion-card-title>
+  </ion-card-header>
 
-    <ion-card-content>
-        @for (entry of entries(); track entry.id){
-        <h3>{{ entry.data.name }} - {{ entry.date | date: 'd.M.yyyy' }}</h3>
-        <ul>
-            @for (exercise of entry.data.exercises ?? []; track $index){
-            <li>
-                {{ exercise.name }}
-                <ul>
-                    @for (set of exercise.sets; track $index) {
-                    <li>{{ $index + 1 }}. séria: {{ set.reps }} × {{ set.weight }} kg</li>
-                    }
-                </ul>
-            </li>
-            }
-        </ul>
-        } @empty {
-        <p>Zatial ziadne treningy.</p>
+  <ion-card-content>
+    @for (entry of entries(); track entry.id) {
+      <h3>{{ entry.data.name }} - {{ entry.date | date: 'd.M.yyyy' }}</h3>
+      <ul>
+        @for (exercise of entry.data.exercises ?? []; track $index) {
+          <li>
+            {{ exercise.name }}
+            <ul>
+              @for (set of exercise.sets; track $index) {
+                <li>{{ $index + 1 }}. séria: {{ set.reps }} × {{ set.weight }} kg</li>
+              }
+            </ul>
+          </li>
         }
-    </ion-card-content>
+      </ul>
+    } @empty {
+      <p>Zatial ziadne treningy.</p>
+    }
+  </ion-card-content>
 </ion-card>
