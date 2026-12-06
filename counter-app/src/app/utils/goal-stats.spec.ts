@@ -12,6 +12,7 @@ import {
   runningPercent,
   goalSummary,
   monthWorkouts,
+  monthlyOverview,
 } from './goal-stats';
 
 function daysAgo(days: number): string {
@@ -133,5 +134,42 @@ describe('goalSummary', () => {
 
     expect(monthWorkouts([entry(0, {}), old])).toBe(1);
     expect(goalSummary(gym, [entry(0, {})]).label).toBe('Gym · 1 tréning tento mesiac');
+  });
+});
+
+describe('monthlyOverview', () => {
+  const streakGoal: Goal = { id: 's1', name: 'Bez cukru', type: 'streak', active: true, config: {} };
+  const doneBook: Goal = { ...book, id: 'b2', active: false };
+  const old = new Date(2000, 0, 1).toISOString();
+
+  it('sčíta tento mesiac podľa typu a spočíta ciele', () => {
+    const entries: Entry[] = [
+      entry(0, { pages_read: 30 }),
+      { ...entry(0, { pages_read: 99 }), date: old },
+      { ...entry(0, { distance_km: 4.36 }), type: 'running' },
+      { ...entry(0, {}), type: 'gym' },
+      { ...entry(0, { status: 'ok' }), type: 'streak', goalId: 's1' },
+      { ...entry(1, { status: 'ok' }), type: 'streak', goalId: 's1' },
+    ];
+
+    expect(monthlyOverview([book, run, streakGoal, doneBook], entries)).toEqual({
+      pages: 30,
+      km: 4.4,
+      workouts: 1,
+      bestStreak: 2,
+      active: 3,
+      completed: 1,
+    });
+  });
+
+  it('bez cieľov a záznamov vráti nuly', () => {
+    expect(monthlyOverview([], [])).toEqual({
+      pages: 0,
+      km: 0,
+      workouts: 0,
+      bestStreak: 0,
+      active: 0,
+      completed: 0,
+    });
   });
 });
