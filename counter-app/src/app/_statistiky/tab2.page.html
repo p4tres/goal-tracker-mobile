@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Štatistiky</ion-title>
+    <ion-title>Štatistiky</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -10,48 +10,51 @@
       <ion-spinner></ion-spinner>
       <p>Načítavam ciele...</p>
     </div>
-  } @else if (goals().length === 0) {
-    <p class="state-message">Zatiaľ žiadne ciele. Pridaj si prvý v záložke Ciele.</p>
   } @else {
-    <ion-select
-      label="Cieľ"
-      label-placement="stacked"
-      fill="outline"
-      [ngModel]="selectedGoal()?.id"
-      (ngModelChange)="selectedGoalId.set($event)"
-    >
-      @for (goal of goals(); track goal.id) {
-        <ion-select-option [value]="goal.id"> {{ goal.name }}{{ goal.active ? '' : ' ✅ ' }} </ion-select-option>
-      }
-    </ion-select>
+    @let o = overview();
+    <p class="subtitle">{{ monthLabel }} · všetky ciele</p>
 
-    @if (selectedGoal(); as goal) {
-      @if (goal.type === 'streak') {
-        <p class="streak-number">🔥 {{ streak() }} dní</p>
-        <p class="state-message">Aktuálna séria. Graf pre streak zatiaľ nie je.</p>
-      } @else if (selectedEntries().length < 2) {
-        <p class="state-message">Na graf treba aspoň 2 záznamy.</p>
+    <div class="tiles">
+      <div class="tile type-book">
+        <div class="tile-icon"><ion-icon name="book-outline" aria-hidden="true"></ion-icon></div>
+        <span class="tile-value">{{ o.pages }}</span>
+        <span class="tile-label">strán prečítaných</span>
+      </div>
+      <div class="tile type-running">
+        <div class="tile-icon"><ion-icon name="walk-outline" aria-hidden="true"></ion-icon></div>
+        <span class="tile-value">{{ o.km }}</span>
+        <span class="tile-label">km nabehaných</span>
+      </div>
+      <div class="tile type-gym">
+        <div class="tile-icon"><ion-icon name="barbell-outline" aria-hidden="true"></ion-icon></div>
+        <span class="tile-value">{{ o.workouts }}</span>
+        <span class="tile-label">tréningov</span>
+      </div>
+      <div class="tile type-streak">
+        <div class="tile-icon"><ion-icon name="flame-outline" aria-hidden="true"></ion-icon></div>
+        <span class="tile-value">{{ o.bestStreak }}</span>
+        <span class="tile-label">dní najdlhšia séria</span>
+      </div>
+    </div>
+
+    <div class="counts box">
+      <div>
+        <span class="count-value">{{ o.active }}</span>
+        <span class="tile-label">aktívne ciele</span>
+      </div>
+      <div>
+        <span class="count-value">{{ o.completed }}</span>
+        <span class="tile-label">dokončené ciele</span>
+      </div>
+    </div>
+
+    <div class="chart-card box">
+      <h2>Záznamy za týždeň</h2>
+      @if (weeklySeries().values.length < 2) {
+        <p class="state-message">Na graf treba záznamy aspoň z 2 týždňov.</p>
       } @else {
-        @switch (goal.type) {
-          @case ('book') {
-            <h2>Prečítané strany</h2>
-            <app-chart type="line" [series]="bookSeries()" label="Strany" color="#7044ff" />
-          }
-          @case ('running') {
-            <h2>Km na beh</h2>
-            <app-chart type="bar" [series]="distanceSeries()" label="km" color="#2dd36f" />
-
-            @if (paceSeries().values.length > 1) {
-              <h2>Tempo (min/km)</h2>
-              <app-chart type="line" [series]="paceSeries()" label="min/km" color="#2dd36f" [reverseY]="true" />
-            }
-          }
-          @case ('gym') {
-            <h2>Tréningy za týždeň</h2>
-            <app-chart type="bar" [series]="gymSeries()" label="Tréningy" color="#eb445a" />
-          }
-        }
+        <app-chart type="bar" [series]="weeklySeries()" label="Záznamy" [color]="chartColor" />
       }
-    }
+    </div>
   }
 </ion-content>

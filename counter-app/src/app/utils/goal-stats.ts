@@ -120,3 +120,35 @@ export function goalSummary(goal: Goal, entries: Entry[]): GoalSummary {
     }
   }
 }
+
+export interface MonthlyOverview {
+  pages: number;
+  km: number;
+  workouts: number;
+  bestStreak: number;
+  active: number;
+  completed: number;
+}
+
+export function monthlyOverview(goals: Goal[], entries: Entry[]): MonthlyOverview {
+  const now = new Date();
+  const offType = (type: GoalType): Entry[] => entries.filter((entry) => entry.type === type);
+
+  const bookThisMonth = offType('book').filter((entry) => {
+    const entryDate = new Date(entry.date);
+    return entryDate.getMonth() === now.getMonth() && entryDate.getFullYear() === now.getFullYear();
+  });
+
+  const streaks = goals
+    .filter((goal) => goal.type === 'streak' && goal.active)
+    .map((goal) => currentStreak(entries.filter((entry) => entry.goalId === goal.id)));
+
+  return {
+    pages: countPagesRead(bookThisMonth),
+    km: Math.round(monthKm(offType('running')) * 10) / 10,
+    workouts: monthWorkouts(offType('gym')),
+    bestStreak: Math.max(0, ...streaks),
+    active: goals.filter((goal) => goal.active).length,
+    completed: goals.filter((goal) => !goal.active).length,
+  };
+}

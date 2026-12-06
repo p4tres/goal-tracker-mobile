@@ -13,8 +13,9 @@
   </ion-header>
 
   @if (auth.user(); as user) {
-  <p class="state-message">Účet: {{ user.email || user.displayName || user.uid }}</p>
-  } @if (logoutError()) {
-  <p class="state-message" role="alert">{{ logoutError() }}</p>
+    <p class="state-message">Účet: {{ user.email || user.displayName || user.uid }}</p>
+  }
+  @if (logoutError()) {
+    <p class="state-message" role="alert">{{ logoutError() }}</p>
   }
 </ion-content>
