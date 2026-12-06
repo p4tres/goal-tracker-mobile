@@ -12,10 +12,10 @@
   </ion-header>
 
   @if (authError()) {
-  <p class="state-message">{{ authError() }}</p>
+    <p class="state-message">{{ authError() }}</p>
   } @else if (auth.userId(); as uid) {
-  <p class="state-message">Anonymný používateľ: {{ uid }}</p>
+    <p class="state-message">Anonymný používateľ: {{ uid }}</p>
   } @else {
-  <p class="state-message">Prihlasujem…</p>
+    <p class="state-message">Prihlasujem…</p>
   }
 </ion-content>
