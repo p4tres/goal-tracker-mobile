@@ -16,12 +16,14 @@ import {
 
 import { AddEntryFormComponent } from '../../components/add-entry-form/add-entry-form.component';
 import { BookGoalCardComponent } from '../../components/book-goal-card/book-goal-card.component';
+import { ChartComponent } from '../../components/chart/chart.component';
 import { GymGoalCardComponent } from '../../components/gym-goal-card/gym-goal-card.component';
 import { RunningGoalCardComponent } from '../../components/running-goal-card/running-goal-card.component';
 import { StreakGoalCardComponent } from '../../components/streak-goal-card/streak-goal-card.component';
 import type { Entry, NewEntry } from '../../models/entry';
 import type { Goal } from '../../models/goal';
 import { GoalsService } from '../../services/goals.service';
+import { bookProgress, gymPerWeek, runningDistances, runningPaces } from '../../utils/chart-data';
 
 @Component({
   selector: 'app-goal-detail',
@@ -42,6 +44,7 @@ import { GoalsService } from '../../services/goals.service';
     IonButton,
     IonModal,
     AddEntryFormComponent,
+    ChartComponent,
   ],
 })
 export class GoalDetailPage implements OnInit {
@@ -57,6 +60,17 @@ export class GoalDetailPage implements OnInit {
   readonly goal = computed<Goal | null>(() => this.goalService.goals().find((goal) => goal.id === this.id()) ?? null);
 
   readonly entries = computed<Entry[]>(() => this.goalService.entries().filter((entry) => entry.goalId === this.id()));
+
+  readonly bookSeries = computed(() => bookProgress(this.entries()));
+  readonly distanceSeries = computed(() => runningDistances(this.entries()));
+  readonly paceSeries = computed(() => runningPaces(this.entries()));
+  readonly gymSeries = computed(() => gymPerWeek(this.entries()));
+
+  readonly typeColor = computed(() => {
+    const goal = this.goal();
+    if (!goal) return '#3880ff';
+    return getComputedStyle(document.documentElement).getPropertyValue(`--color-${goal.type}`).trim();
+  });
 
   async onEntryAdded(newEntry: NewEntry): Promise<void> {
     this.isEntryOpen = false;
