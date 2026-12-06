@@ -1,6 +1,5 @@
-import type { OnInit } from '@angular/core';
 import { Component, inject, signal } from '@angular/core';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 
 import { FirebaseAuthService } from '../services/firebase-auth.service';
 
@@ -8,18 +7,26 @@ import { FirebaseAuthService } from '../services/firebase-auth.service';
   selector: 'app-tab3',
   templateUrl: 'tab3.page.html',
   styleUrls: ['tab3.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  imports: [IonButton, IonContent, IonHeader, IonTitle, IonToolbar],
 })
-export class Tab3Page implements OnInit {
+export class Tab3Page {
   readonly auth = inject(FirebaseAuthService);
-  readonly authError = signal('');
+  readonly signingOut = signal(false);
+  readonly logoutError = signal('');
 
-  async ngOnInit(): Promise<void> {
+  async logout(): Promise<void> {
+    if (this.signingOut()) {
+      return;
+    }
+
+    this.logoutError.set('');
+    this.signingOut.set(true);
     try {
-      await this.auth.initialize();
-    } catch (error) {
-      console.error(error);
-      this.authError.set('Prihlásenie sa nepodarilo. Skontroluj konfiguráciu.');
+      await this.auth.logout();
+    } catch {
+      this.logoutError.set('Odhlásenie sa nepodarilo. Skús to znova.');
+    } finally {
+      this.signingOut.set(false);
     }
   }
 }

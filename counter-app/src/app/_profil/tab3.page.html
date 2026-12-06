@@ -1,6 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>Profil</ion-title>
+    <ion-button slot="end" fill="clear" [disabled]="signingOut()" (click)="logout()"> Odhlásiť sa </ion-button>
   </ion-toolbar>
 </ion-header>
 
@@ -11,11 +12,9 @@
     </ion-toolbar>
   </ion-header>
 
-  @if (authError()) {
-    <p class="state-message">{{ authError() }}</p>
-  } @else if (auth.userId(); as uid) {
-    <p class="state-message">Anonymný používateľ: {{ uid }}</p>
-  } @else {
-    <p class="state-message">Prihlasujem…</p>
+  @if (auth.user(); as user) {
+  <p class="state-message">Účet: {{ user.email || user.displayName || user.uid }}</p>
+  } @if (logoutError()) {
+  <p class="state-message" role="alert">{{ logoutError() }}</p>
   }
 </ion-content>
