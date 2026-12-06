@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>Profil</ion-title>
-    <ion-button slot="end" fill="clear" [disabled]="signingOut()" (click)="logout()"> Odhlásiť sa </ion-button>
+    <ion-button slot="end" fill="clear" [disabled]="signingOut()" (click)="logout()">Odhlásiť sa</ion-button>
   </ion-toolbar>
 </ion-header>
 
@@ -12,9 +12,89 @@
     </ion-toolbar>
   </ion-header>
 
-  @if (auth.user(); as user) {
-    <p class="state-message">Účet: {{ user.email || user.displayName || user.uid }}</p>
+  @if (profile(); as p) {
+    <section class="profile-header">
+      @if (p.photo) {
+        <img class="avatar" [src]="p.photo" alt="" referrerpolicy="no-referrer" />
+      } @else {
+        <div class="avatar" aria-hidden="true">{{ p.initials }}</div>
+      }
+      <div class="profile-text">
+        <h2>{{ p.name }}</h2>
+        <p class="email">{{ p.email }}</p>
+        <p class="meta">
+          <span class="chip">{{ p.provider }}</span>
+          @if (p.since) {
+            <span>Členom od {{ p.since }}</span>
+          }
+        </p>
+      </div>
+    </section>
   }
+
+  @let o = overview();
+  <section class="card">
+    <h3>Môj rok {{ year }}</h3>
+    <div class="year-stats">
+      <div class="stat book">
+        <strong>{{ o.books }}</strong>
+        <span>kníh</span>
+      </div>
+      <div class="stat running">
+        <strong>{{ o.km }}</strong>
+        <span>km</span>
+      </div>
+      <div class="stat gym">
+        <strong>{{ o.workouts }}</strong>
+        <span>tréningov</span>
+      </div>
+      <div class="stat streak">
+        <strong>{{ o.bestStreak }}</strong>
+        <span>dní séria</span>
+      </div>
+    </div>
+
+    <div class="month-chart" role="img" [attr.aria-label]="'Počet záznamov po mesiacoch v roku ' + year">
+      @for (bar of monthBars(); track $index) {
+        <div class="month" [class.current]="bar.current">
+          <div class="bar-area">
+            <div class="bar" [style.height.%]="bar.height" [title]="bar.count + ' záznamov'"></div>
+          </div>
+          <span class="label">{{ bar.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  @let g = goalsSummary();
+  <section class="card">
+    <h3>Ciele</h3>
+    <div class="goals-row">
+      <div>
+        <strong>{{ g.active }}</strong>
+        <span>aktívne</span>
+      </div>
+      <div>
+        <strong>{{ g.completed }}</strong>
+        <span>dokončené</span>
+      </div>
+      <div class="percent">
+        <strong>{{ g.percent }} %</strong>
+        <span>hotovo</span>
+      </div>
+    </div>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Dokončené ciele"
+      [attr.aria-valuenow]="g.percent"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div class="progress-fill" [style.width.%]="g.percent"></div>
+    </div>
+  </section>
+
   @if (logoutError()) {
     <p class="state-message" role="alert">{{ logoutError() }}</p>
   }
