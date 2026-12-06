@@ -9,19 +9,50 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (!loaded()) {
-  <div class="state-message">
-    <ion-spinner></ion-spinner>
-    <p>Načítavam cieľ...</p>
-  </div>
-  } @else { @if (goal(); as goal){ @switch (goal.type) { @case ('book') {
-  <app-book-goal-card [goal]="goal" [entries]="entries()" />
-  } @case ('streak'){
-  <app-streak-goal-card [goal]="goal" [entries]="entries()" />
-  } @case ('running') {
-  <app-running-goal-card [goal]="goal" [entries]="entries()" />
-  } @case ('gym') {
-  <app-gym-goal-card [goal]="goal" [entries]="entries()" />
-  } } } @else {
-  <p class="state-message">Cieľ sa nenašiel.Možno bol zmazaný.</p>
-  } }
+    <div class="state-message">
+      <ion-spinner></ion-spinner>
+      <p>Načítavam cieľ...</p>
+    </div>
+  } @else {
+    @if (goal(); as goal) {
+      <div class="goal-actions">
+        @if (goal.active) {
+          <ion-button fill="outline" (click)="isEntryOpen = true">➕ Záznam</ion-button>
+        }
+        <ion-button fill="outline" color="danger" (click)="confirmDelete(goal)">🗑️ Zmazať</ion-button>
+      </div>
+      @switch (goal.type) {
+        @case ('book') {
+          <app-book-goal-card [goal]="goal" [entries]="entries()" />
+        }
+        @case ('streak') {
+          <app-streak-goal-card [goal]="goal" [entries]="entries()" />
+        }
+        @case ('running') {
+          <app-running-goal-card [goal]="goal" [entries]="entries()" />
+        }
+        @case ('gym') {
+          <app-gym-goal-card [goal]="goal" [entries]="entries()" />
+        }
+      }
+      <ion-modal [isOpen]="isEntryOpen" (didDismiss)="isEntryOpen = false">
+        <ng-template>
+          <ion-header>
+            <ion-toolbar>
+              <ion-title>Záznam – {{ goal.name }}</ion-title>
+              <ion-buttons slot="end">
+                <ion-button (click)="isEntryOpen = false">Zavrieť</ion-button>
+              </ion-buttons>
+            </ion-toolbar>
+          </ion-header>
+
+          <ion-content class="ion-padding">
+            <app-add-entry-form [goal]="goal" [entries]="entries()" (saved)="onEntryAdded($event)" />
+          </ion-content>
+        </ng-template>
+      </ion-modal>
+    } @else {
+      <p class="state-message">Cieľ sa nenašiel.Možno bol zmazaný.</p>
+    }
+  }
 </ion-content>
