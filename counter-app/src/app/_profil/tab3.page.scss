@@ -1,3 +1,58 @@
 .state-message {
   overflow-wrap: anywhere;
 }
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ion-color-primary-contrast);
+  background: var(--ion-color-primary);
+}
+
+.profile-text {
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .email {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .meta {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.chip {
+  border: 1px solid var(--ion-color-step-250, #3a3a3a);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
