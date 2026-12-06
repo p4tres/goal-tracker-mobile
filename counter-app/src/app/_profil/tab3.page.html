@@ -32,6 +32,40 @@
     </section>
   }
 
+  @let o = overview();
+  <section class="card">
+    <h3>Môj rok {{ year }}</h3>
+    <div class="year-stats">
+      <div class="stat book">
+        <strong>{{ o.books }}</strong>
+        <span>kníh</span>
+      </div>
+      <div class="stat running">
+        <strong>{{ o.km }}</strong>
+        <span>km</span>
+      </div>
+      <div class="stat gym">
+        <strong>{{ o.workouts }}</strong>
+        <span>tréningov</span>
+      </div>
+      <div class="stat streak">
+        <strong>{{ o.bestStreak }}</strong>
+        <span>dní séria</span>
+      </div>
+    </div>
+
+    <div class="month-chart" role="img" [attr.aria-label]="'Počet záznamov po mesiacoch v roku ' + year">
+      @for (bar of monthBars(); track $index) {
+        <div class="month" [class.current]="bar.current">
+          <div class="bar-area">
+            <div class="bar" [style.height.%]="bar.height" [title]="bar.count + ' záznamov'"></div>
+          </div>
+          <span class="label">{{ bar.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
   @if (logoutError()) {
     <p class="state-message" role="alert">{{ logoutError() }}</p>
   }

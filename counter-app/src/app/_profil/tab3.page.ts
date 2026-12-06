@@ -2,6 +2,9 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 
 import { FirebaseAuthService } from '../services/firebase-auth.service';
+import { GoalsService } from '../services/goals.service';
+
+import { yearOverview } from './profile-stats';
 
 @Component({
   selector: 'app-tab3',
@@ -11,6 +14,26 @@ import { FirebaseAuthService } from '../services/firebase-auth.service';
 })
 export class Tab3Page {
   readonly auth = inject(FirebaseAuthService);
+  private readonly goalsService = inject(GoalsService);
+
+  readonly year = new Date().getFullYear();
+  readonly currentMonth = new Date().getMonth();
+  readonly monthLabels = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+
+  readonly overview = computed(() => yearOverview(this.goalsService.goals(), this.goalsService.entries(), this.year));
+
+  // výška stĺpca v % podľa najsilnejšieho mesiaca
+  readonly monthBars = computed(() => {
+    const months = this.overview().months;
+    const max = Math.max(...months, 1);
+    return months.map((count, index) => ({
+      count,
+      label: this.monthLabels[index],
+      height: Math.round((count / max) * 100),
+      current: index === this.currentMonth,
+    }));
+  });
+
   readonly signingOut = signal(false);
   readonly logoutError = signal('');
 
