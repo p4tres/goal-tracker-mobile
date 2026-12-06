@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1" text="Ciele"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ goal()?.name ?? 'Cieľ' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (!loaded()) {
+  <div class="state-message">
+    <ion-spinner></ion-spinner>
+    <p>Načítavam cieľ...</p>
+  </div>
+  } @else { @if (goal(); as goal){ @switch (goal.type) { @case ('book') {
+  <app-book-goal-card [goal]="goal" [entries]="entries()" />
+  } @case ('streak'){
+  <app-streak-goal-card [goal]="goal" [entries]="entries()" />
+  } @case ('running') {
+  <app-running-goal-card [goal]="goal" [entries]="entries()" />
+  } @case ('gym') {
+  <app-gym-goal-card [goal]="goal" [entries]="entries()" />
+  } } } @else {
+  <p class="state-message">Cieľ sa nenašiel.Možno bol zmazaný.</p>
+  } }
+</ion-content>

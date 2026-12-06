@@ -9,7 +9,16 @@ export const routes: Routes = [
     children: [
       {
         path: 'tab1',
-        loadComponent: () => import('../_ciele/tab1.page').then((m) => m.Tab1Page),
+        children: [
+          {
+            path: '',
+            loadComponent: () => import('../_ciele/tab1.page').then((m) => m.Tab1Page),
+          },
+          {
+            path: 'goal/:id',
+            loadComponent: () => import('../_ciele/goal-detail/goal-detail.page').then((m) => m.GoalDetailPage),
+          },
+        ],
       },
       {
         path: 'tab2',
