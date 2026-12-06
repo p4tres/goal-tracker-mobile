@@ -149,3 +149,48 @@
     }
   }
 }
+
+.goals-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  span {
+    font-size: 11px;
+    color: var(--ion-color-medium);
+  }
+
+  .percent {
+    align-items: flex-end;
+    text-align: right;
+
+    strong {
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ion-color-step-150, #2a2a2a);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ion-color-primary);
+  transition: width 0.3s ease;
+}

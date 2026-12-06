@@ -66,6 +66,35 @@
     </div>
   </section>
 
+  @let g = goalsSummary();
+  <section class="card">
+    <h3>Ciele</h3>
+    <div class="goals-row">
+      <div>
+        <strong>{{ g.active }}</strong>
+        <span>aktívne</span>
+      </div>
+      <div>
+        <strong>{{ g.completed }}</strong>
+        <span>dokončené</span>
+      </div>
+      <div class="percent">
+        <strong>{{ g.percent }} %</strong>
+        <span>hotovo</span>
+      </div>
+    </div>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Dokončené ciele"
+      [attr.aria-valuenow]="g.percent"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div class="progress-fill" [style.width.%]="g.percent"></div>
+    </div>
+  </section>
+
   @if (logoutError()) {
     <p class="state-message" role="alert">{{ logoutError() }}</p>
   }

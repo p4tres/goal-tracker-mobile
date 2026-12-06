@@ -4,7 +4,7 @@ import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/a
 import { FirebaseAuthService } from '../services/firebase-auth.service';
 import { GoalsService } from '../services/goals.service';
 
-import { yearOverview } from './profile-stats';
+import { goalsOverview, yearOverview } from './profile-stats';
 
 @Component({
   selector: 'app-tab3',
@@ -21,6 +21,7 @@ export class Tab3Page {
   readonly monthLabels = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
   readonly overview = computed(() => yearOverview(this.goalsService.goals(), this.goalsService.entries(), this.year));
+  readonly goalsSummary = computed(() => goalsOverview(this.goalsService.goals()));
 
   // výška stĺpca v % podľa najsilnejšieho mesiaca
   readonly monthBars = computed(() => {
