@@ -6,42 +6,52 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (!loaded()) {
-  <div class="state-message">
-    <ion-spinner></ion-spinner>
-    <p>Načítavam ciele...</p>
-  </div>
-  } @else if (goals().length === 0){
-  <p class="state-message">Zatiaľ žiadne ciele. Pridaj si prvý v záložke Ciele.</p>
+    <div class="state-message">
+      <ion-spinner></ion-spinner>
+      <p>Načítavam ciele...</p>
+    </div>
+  } @else if (goals().length === 0) {
+    <p class="state-message">Zatiaľ žiadne ciele. Pridaj si prvý v záložke Ciele.</p>
   } @else {
-  <ion-select
-    label="Cieľ"
-    label-placement="stacked"
-    fill="outline"
-    [ngModel]="selectedGoal()?.id"
-    (ngModelChange)="selectedGoalId.set($event)"
-  >
-    @for (goal of goals(); track goal.id){
-    <ion-select-option [value]="goal.id"> {{ goal.name }}{{ goal.active ? '': ' ✅ '}} </ion-select-option>
+    <ion-select
+      label="Cieľ"
+      label-placement="stacked"
+      fill="outline"
+      [ngModel]="selectedGoal()?.id"
+      (ngModelChange)="selectedGoalId.set($event)"
+    >
+      @for (goal of goals(); track goal.id) {
+        <ion-select-option [value]="goal.id"> {{ goal.name }}{{ goal.active ? '' : ' ✅ ' }} </ion-select-option>
+      }
+    </ion-select>
+
+    @if (selectedGoal(); as goal) {
+      @if (goal.type === 'streak') {
+        <p class="streak-number">🔥 {{ streak() }} dní</p>
+        <p class="state-message">Aktuálna séria. Graf pre streak zatiaľ nie je.</p>
+      } @else if (selectedEntries().length < 2) {
+        <p class="state-message">Na graf treba aspoň 2 záznamy.</p>
+      } @else {
+        @switch (goal.type) {
+          @case ('book') {
+            <h2>Prečítané strany</h2>
+            <app-chart type="line" [series]="bookSeries()" label="Strany" color="#7044ff" />
+          }
+          @case ('running') {
+            <h2>Km na beh</h2>
+            <app-chart type="bar" [series]="distanceSeries()" label="km" color="#2dd36f" />
+
+            @if (paceSeries().values.length > 1) {
+              <h2>Tempo (min/km)</h2>
+              <app-chart type="line" [series]="paceSeries()" label="min/km" color="#2dd36f" [reverseY]="true" />
+            }
+          }
+          @case ('gym') {
+            <h2>Tréningy za týždeň</h2>
+            <app-chart type="bar" [series]="gymSeries()" label="Tréningy" color="#eb445a" />
+          }
+        }
+      }
     }
-  </ion-select>
-
-  @if (selectedGoal(); as goal){ @if (goal.type === 'streak'){
-  <p class="streak-number">🔥 {{ streak() }} dní</p>
-  <p class="state-message">Aktuálna séria. Graf pre streak zatiaľ nie je.</p>
-  }@else if (selectedEntries().length < 2){
-  <p class="state-message">Na graf treba aspoň 2 záznamy.</p>
-  } @else { @switch (goal.type) { @case('book'){
-  <h2>Prečítané strany</h2>
-  <app-chart type="line" [series]="bookSeries()" label="Strany" color="#7044ff" />
-  } @case('running'){
-  <h2>Km na beh</h2>
-  <app-chart type="bar" [series]="distanceSeries()" label="km" color="#2dd36f" />
-
-  @if (paceSeries().values.length > 1){
-  <h2>Tempo (min/km)</h2>
-  <app-chart type="line" [series]="paceSeries()" label="min/km" color="#2dd36f" [reverseY]="true" />
-  } } @case('gym'){
-  <h2>Tréningy za týždeň</h2>
-  <app-chart type="bar" [series]="gymSeries()" label="Tréningy" color="#eb445a" />
-  } } } } }
+  }
 </ion-content>

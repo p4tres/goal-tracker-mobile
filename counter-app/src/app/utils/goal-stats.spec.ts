@@ -3,7 +3,16 @@ import { describe, expect, it } from 'vitest';
 import type { Entry, EntryData } from '../models/entry';
 import type { Goal } from '../models/goal';
 
-import { bookPercent, countPagesRead, currentStreak, hasEntryToday, monthKm, runningPercent } from './goal-stats';
+import {
+  bookPercent,
+  countPagesRead,
+  currentStreak,
+  hasEntryToday,
+  monthKm,
+  runningPercent,
+  goalSummary,
+  monthWorkouts,
+} from './goal-stats';
 
 function daysAgo(days: number): string {
   const date = new Date();
@@ -93,5 +102,36 @@ describe('monthKm a runningPercent', () => {
 
   it('vypočíta percentá z mesačného cieľa', () => {
     expect(runningPercent(run, [entry(0, { distance_km: 25 })])).toBe(25);
+  });
+});
+
+describe('goalSummary', () => {
+  it('kniha: percento a text', () => {
+    expect(goalSummary(book, [entry(0, { pages_read: 75 })])).toEqual({
+      percent: 18,
+      count: null,
+      label: 'Kniha · 18 %',
+    });
+  });
+
+  it('beh: percento z km v tomto mesiaci', () => {
+    expect(goalSummary(run, [entry(0, { distance_km: 17 })]).label).toBe('Beh · 17 %');
+  });
+
+  it('streak: číslo série a správny tvar slova', () => {
+    const streak: Goal = { id: 'g3', name: 'Bez cukru', type: 'streak', active: true, config: {} };
+    const three = [entry(0, { status: 'ok' }), entry(1, { status: 'ok' }), entry(2, { status: 'ok' })];
+
+    expect(goalSummary(streak, three)).toEqual({ percent: null, count: 3, label: 'Streak · 3 dni' });
+    expect(goalSummary(streak, [entry(0, { status: 'ok' })]).label).toBe('Streak · 1 deň');
+    expect(goalSummary(streak, []).label).toBe('Streak · 0 dní');
+  });
+
+  it('gym: počíta iba tréningy v tomto mesiaci', () => {
+    const gym: Goal = { id: 'g4', name: 'Posilka', type: 'gym', active: true, config: {} };
+    const old = { ...entry(0, {}), date: new Date(2000, 0, 1).toISOString() };
+
+    expect(monthWorkouts([entry(0, {}), old])).toBe(1);
+    expect(goalSummary(gym, [entry(0, {})]).label).toBe('Gym · 1 tréning tento mesiac');
   });
 });

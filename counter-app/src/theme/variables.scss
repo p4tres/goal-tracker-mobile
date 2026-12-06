@@ -1,2 +1,18 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+:root {
+  --color-book: #4a6fa5;
+  --color-running: #4f8f4f;
+  --color-gym: #9c7a2e;
+  --color-streak: #a24942;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-book: #7b9cc9;
+    --color-running: #6fa96f;
+    --color-gym: #c9a959;
+    --color-streak: #c97b6f;
+  }
+}
