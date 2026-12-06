@@ -1,19 +1,91 @@
-.state-message{
-    text-align: center;
-    margin-top: 2rem;
+.state-message {
+  text-align: center;
+  margin-top: 2rem;
 }
 
-ion-select{
-    margin-bottom: 16px;
+.subtitle {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ion-color-medium);
 }
 
-h2{
-    font-size: 1rem;
-    margin: 1.5rem 0 0.5rem;
+.type-book { --type-color: var(--color-book); }
+.type-running { --type-color: var(--color-running); }
+.type-gym { --type-color: var(--color-gym); }
+.type-streak { --type-color: var(--color-streak); }
+
+.tile,
+.box {
+  background: rgba(128, 128, 128, 0.08);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 16px;
 }
 
-.streak-number {
-    text-align: center;
-    font-size: 2.5rem;
-    margin-top: 2rem;
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tile-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--type-color);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tile-label {
+  font-size: 14px;
+  color: var(--ion-color-medium);
+}
+
+.counts {
+  display: flex;
+  margin-top: 12px;
+
+  div {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  div + div {
+    border-left: 1px solid rgba(128, 128, 128, 0.2);
+  }
+}
+
+.count-value {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.chart-card {
+  margin-top: 12px;
+  padding: 16px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 500;
 }
